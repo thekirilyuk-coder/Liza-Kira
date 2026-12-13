@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Лиза и Кира</title>
-<meta name="claude:search" content="Детская игра про заботу: девочка Лиза и её собака-долматинец Кира живут в уютном доме. Игрок кормит их на кухне, играет с мячиком и укладывает спать в комнате, катается с горки и прыгает в бассейн с шариками в игровой, моет собаку в ванной и гуляет с ней в парке, собирая звёздочки. Яркие нарисованные комнаты, милые персонажи с обводкой и крупные кнопки. Похоже на тамагочи или игру про питомца.">
+<meta name="claude:search" content="Детская игра про заботу: девочка Лиза и её собака-долматинец Кира живут в уютном доме. Игрок кормит их на кухне, играет с мячиком и укладывает спать в комнате, катается с горки и прыгает в бассейн с шариками в игровой, танцует в балетной школе на матах у зеркал и станка, повторяя движения за учительницей, моет собаку в ванной и гуляет с ней в парке, собирая звёздочки. Яркие нарисованные комнаты, милые персонажи с обводкой и крупные кнопки. Похоже на тамагочи или игру про питомца.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,14 @@ input:focus-visible{outline:4px solid var(--pink)}
 .sleep .shut,.sleep .dshut{display:inline}
 #dogW.happy .tongue,.carry .mball{display:inline}
 .carry .tongue{display:none!important}
-.gb,.db{animation:breathe 3s ease-in-out infinite}
+.gb,.db{animation:breathe 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.armL,.armR{transform-box:fill-box}.armL{transform-origin:100% 0}.armR{transform-origin:0 0}
+.tutu,.rib{display:none}.ballet .tutu,.ballet .rib{display:inline}.ballet .skirt{display:none}.ballet .top{fill:#ffb3cc}
+.seq{display:flex;gap:8px;flex-wrap:wrap}
+.seq span{width:56px;height:56px;border:3px solid var(--line);border-radius:14px;display:grid;place-items:center;background:var(--soft);font-size:26px;font-weight:900;transition:transform .2s,background .2s}
+.seq span svg{width:42px;height:42px}
+.seq span.on{background:#ffd34d;transform:scale(1.12)}
+.seq span.ok{background:#7ee08a}
 @keyframes breathe{50%{transform:translateY(-2px)}}
 .lg,.dl{transform-box:fill-box;transform-origin:50% 0}
 .walk .lg1,.walk .dl1{animation:step .36s ease-in-out infinite alternate}
@@ -170,19 +177,21 @@ input:focus-visible{outline:4px solid var(--pink)}
     <ellipse rx="40" ry="8" fill="#000" opacity=".15"/>
     <g class="gb">
      <path d="M-54 -196 Q-58 -150 -52 -142 L52 -142 Q58 -150 54 -196Z" fill="#8a5232" stroke="#2b2340" stroke-width="3"/>
-     <g class="lg lg1"><rect x="-17" y="-72" width="12" height="64" rx="6" fill="#ffdcc2" stroke="#2b2340" stroke-width="2.5"/><ellipse cx="-13" cy="-7" rx="13" ry="9" fill="#ff5d8f" stroke="#2b2340" stroke-width="3"/></g>
-     <g class="lg lg2"><rect x="5" y="-72" width="12" height="64" rx="6" fill="#ffdcc2" stroke="#2b2340" stroke-width="2.5"/><ellipse cx="13" cy="-7" rx="13" ry="9" fill="#ff5d8f" stroke="#2b2340" stroke-width="3"/></g>
+     <g class="lg lg1"><rect x="-17" y="-72" width="12" height="64" rx="6" fill="#ffdcc2" stroke="#2b2340" stroke-width="2.5"/><path class="rib" d="M-18 -34 L-4 -24 M-18 -24 L-4 -34" stroke="#ff5d8f" stroke-width="3" stroke-linecap="round"/><ellipse cx="-13" cy="-7" rx="13" ry="9" fill="#ff5d8f" stroke="#2b2340" stroke-width="3"/></g>
+     <g class="lg lg2"><rect x="5" y="-72" width="12" height="64" rx="6" fill="#ffdcc2" stroke="#2b2340" stroke-width="2.5"/><path class="rib" d="M4 -34 L18 -24 M4 -24 L18 -34" stroke="#ff5d8f" stroke-width="3" stroke-linecap="round"/><ellipse cx="13" cy="-7" rx="13" ry="9" fill="#ff5d8f" stroke="#2b2340" stroke-width="3"/></g>
      <g class="armL"><path d="M-30 -146 Q-46 -128 -44 -100" stroke="#2b2340" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M-30 -146 Q-46 -128 -44 -100" stroke="#ffdcc2" stroke-width="8" fill="none" stroke-linecap="round"/></g>
      <g class="armR"><path d="M30 -146 Q46 -128 44 -100" stroke="#2b2340" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M30 -146 Q46 -128 44 -100" stroke="#ffdcc2" stroke-width="8" fill="none" stroke-linecap="round"/></g>
-     <path d="M-28 -114 L28 -114 L54 -66 Q0 -56 -54 -66Z" fill="#4f7cff" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
-     <path d="M-14 -112 L-26 -64 M0 -112 L0 -60 M14 -112 L26 -64 M-26 -112 L-44 -66 M26 -112 L44 -66" stroke="#2b2340" stroke-width="2" opacity=".45"/>
-     <rect x="-30" y="-158" width="60" height="48" rx="14" fill="#4f7cff" stroke="#2b2340" stroke-width="3"/>
-     <circle cx="-30" cy="-148" r="11" fill="#6f95ff" stroke="#2b2340" stroke-width="3"/><circle cx="30" cy="-148" r="11" fill="#6f95ff" stroke="#2b2340" stroke-width="3"/>
+     <path class="skirt" d="M-28 -114 L28 -114 L54 -66 Q0 -56 -54 -66Z" fill="#4f7cff" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+     <path class="skirt" d="M-14 -112 L-26 -64 M0 -112 L0 -60 M14 -112 L26 -64 M-26 -112 L-44 -66 M26 -112 L44 -66" stroke="#2b2340" stroke-width="2" opacity=".45"/>
+     <rect class="top" x="-30" y="-158" width="60" height="48" rx="14" fill="#4f7cff" stroke="#2b2340" stroke-width="3"/>
+     <circle class="top" cx="-30" cy="-148" r="11" fill="#6f95ff" stroke="#2b2340" stroke-width="3"/><circle class="top" cx="30" cy="-148" r="11" fill="#6f95ff" stroke="#2b2340" stroke-width="3"/>
      <path d="M0 -118 C-18 -130 -14 -146 0 -138 C14 -146 18 -130 0 -118Z" fill="#ff5d8f" stroke="#2b2340" stroke-width="2.5"/>
+     <g class="tutu"><path d="M-22 -112 L22 -112 L18 -76 L-18 -76Z" fill="#ffb3cc" stroke="#2b2340" stroke-width="3"/><circle cx="-54" cy="-92" r="9" fill="#ffd6e4" stroke="#2b2340" stroke-width="2.5"/><circle cx="-42" cy="-93" r="9" fill="#ffd6e4" stroke="#2b2340" stroke-width="2.5"/><circle cx="-30" cy="-94" r="9" fill="#ffd6e4" stroke="#2b2340" stroke-width="2.5"/><circle cx="-18" cy="-95" r="9" fill="#ffd6e4" stroke="#2b2340" stroke-width="2.5"/><circle cx="-6" cy="-96" r="9" fill="#ffd6e4" stroke="#2b2340" stroke-width="2.5"/><circle cx="6" cy="-96" r="9" fill="#ffd6e4" stroke="#2b2340" stroke-width="2.5"/><circle cx="18" cy="-95" r="9" fill="#ffd6e4" stroke="#2b2340" stroke-width="2.5"/><circle cx="30" cy="-94" r="9" fill="#ffd6e4" stroke="#2b2340" stroke-width="2.5"/><circle cx="42" cy="-93" r="9" fill="#ffd6e4" stroke="#2b2340" stroke-width="2.5"/><circle cx="54" cy="-92" r="9" fill="#ffd6e4" stroke="#2b2340" stroke-width="2.5"/><path d="M-62 -100 Q-60 -116 0 -118 Q60 -116 62 -100 Q46 -90 30 -96 Q16 -88 0 -95 Q-16 -88 -30 -96 Q-46 -90 -62 -100Z" fill="#fff" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><path d="M-48 -108 Q-44 -120 0 -121 Q44 -120 48 -108 Q34 -100 22 -105 Q10 -98 0 -104 Q-10 -98 -22 -105 Q-34 -100 -48 -108Z" fill="#ffb3cc" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-30" cy="-102" r="2.5" fill="#ff5d8f"/><circle cx="6" cy="-100" r="2.5" fill="#ff5d8f"/><circle cx="36" cy="-103" r="2.5" fill="#ff5d8f"/><circle cx="-12" cy="-112" r="2" fill="#fff"/><circle cx="20" cy="-113" r="2" fill="#fff"/></g>
      <rect x="-7" y="-166" width="14" height="12" fill="#f3c4a6"/>
      <circle cy="-198" r="46" fill="#ffdcc2" stroke="#2b2340" stroke-width="3"/>
      <path d="M-50 -188 Q-56 -250 -3 -248 L0 -230 L3 -248 Q56 -250 50 -188 Q46 -218 28 -224 Q10 -216 0 -230 Q-10 -216 -28 -224 Q-46 -218 -50 -188Z" fill="#8a5232" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
      <path d="M34 -232 c-8 -10 2 -16 7 -9 c5 -7 15 -1 7 9 l-7 6z" fill="#ff5d8f" stroke="#2b2340" stroke-width="2"/>
+     <path class="tutu" d="M-22 -240 L-14 -256 L-6 -244 L0 -262 L6 -244 L14 -256 L22 -240Z" fill="#ffe066" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/>
      <g class="eyes"><ellipse cx="-18" cy="-192" rx="11" ry="13" fill="#fff" stroke="#2b2340" stroke-width="2.5"/><ellipse cx="18" cy="-192" rx="11" ry="13" fill="#fff" stroke="#2b2340" stroke-width="2.5"/><circle cx="-17" cy="-190" r="7" fill="#3b6fe0"/><circle cx="19" cy="-190" r="7" fill="#3b6fe0"/><circle cx="-17" cy="-190" r="3.4" fill="#2b2340"/><circle cx="19" cy="-190" r="3.4" fill="#2b2340"/><circle cx="-14" cy="-194" r="2.6" fill="#fff"/><circle cx="22" cy="-194" r="2.6" fill="#fff"/></g>
      <path class="shut" d="M-27 -190 q9 7 18 0 M9 -190 q9 7 18 0" stroke="#2b2340" stroke-width="3" fill="none" stroke-linecap="round"/>
      <path d="M-3 -174 L3 -174 L0 -180Z" fill="#e89a7a" stroke="#e89a7a" stroke-width="2" stroke-linejoin="round"/>
@@ -191,12 +200,32 @@ input:focus-visible{outline:4px solid var(--pink)}
     </g>
    </g>
 
+   <g id="teachW" style="transform:translate(200px,440px)" display="none">
+    <ellipse rx="40" ry="8" fill="#000" opacity=".15"/>
+    <g class="gb">
+     <g class="lg lg1"><rect x="-15" y="-122" width="12" height="114" rx="6" fill="#f7c9d6" stroke="#2b2340" stroke-width="2.5"/><ellipse cx="-10" cy="-6" rx="12" ry="7" fill="#ffb3cc" stroke="#2b2340" stroke-width="2.5"/></g>
+     <g class="lg lg2"><rect x="3" y="-122" width="12" height="114" rx="6" fill="#f7c9d6" stroke="#2b2340" stroke-width="2.5"/><ellipse cx="10" cy="-6" rx="12" ry="7" fill="#ffb3cc" stroke="#2b2340" stroke-width="2.5"/></g>
+     <g class="armL"><path d="M-22 -206 Q-40 -180 -38 -138" stroke="#2b2340" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-22 -206 Q-40 -180 -38 -138" stroke="#f1c6a4" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+     <g class="armR"><path d="M22 -206 Q40 -180 38 -138" stroke="#2b2340" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M22 -206 Q40 -180 38 -138" stroke="#f1c6a4" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+     <path d="M-24 -154 L24 -154 L46 -98 Q0 -88 -46 -98Z" fill="#c9b6ff" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M-10 -152 L-22 -96 M10 -152 L22 -96" stroke="#fff" stroke-width="3" opacity=".6"/>
+     <rect x="-24" y="-216" width="48" height="68" rx="16" fill="#4a3a78" stroke="#2b2340" stroke-width="3"/>
+     <rect x="-6" y="-230" width="12" height="16" fill="#e8b693"/>
+     <circle cx="0" cy="-292" r="15" fill="#4a2f2a" stroke="#2b2340" stroke-width="3"/><path d="M-10 -282 q10 6 20 0" stroke="#ff5d8f" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <circle cy="-252" r="32" fill="#f1c6a4" stroke="#2b2340" stroke-width="3"/>
+     <path d="M-33 -248 Q-36 -288 0 -286 Q36 -288 33 -248 Q28 -270 0 -268 Q-28 -270 -33 -248Z" fill="#4a2f2a" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+     <g class="eyes"><ellipse cx="-12" cy="-250" rx="4.5" ry="5.5" fill="#2b2340"/><ellipse cx="12" cy="-250" rx="4.5" ry="5.5" fill="#2b2340"/><circle cx="-10.5" cy="-252" r="1.6" fill="#fff"/><circle cx="13.5" cy="-252" r="1.6" fill="#fff"/></g>
+     <path d="M-18 -263 q6 -5 12 -1 M6 -264 q6 -4 12 1" stroke="#4a2f2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <circle cx="-20" cy="-238" r="5" fill="#ff8a8a" opacity=".5"/><circle cx="20" cy="-238" r="5" fill="#ff8a8a" opacity=".5"/>
+     <path d="M-9 -236 Q0 -227 9 -236" stroke="#c9354f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+   </g>
    <g id="items"></g>
    <g id="front"></g>
    <g id="fx"></g>
    <rect id="night" width="800" height="480" fill="#141a4a" opacity="0" pointer-events="none"/>
    <g id="zz" pointer-events="none"></g>
-   <g id="say" pointer-events="none"><g id="sayGirl"></g><g id="sayDog"></g></g>
+   <g id="say" pointer-events="none"><g id="sayGirl"></g><g id="sayDog"></g><g id="sayTeach"></g></g>
   </svg>
  </div>
 
@@ -204,6 +233,7 @@ input:focus-visible{outline:4px solid var(--pink)}
   <button type="button" data-r="kitchen"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-15 -4 h30 v12 q0 8 -8 8 h-14 q-8 0 -8 -8z" fill="#ff6b6b" stroke="#2b2340" stroke-width="2.5"/><rect x="-18" y="-9" width="36" height="6" rx="3" fill="#ff6b6b" stroke="#2b2340" stroke-width="2.5"/><path d="M-4 -13 h8" stroke="#2b2340" stroke-width="3" stroke-linecap="round"/></svg>Кухня</button>
   <button type="button" data-r="room"><svg viewBox="-20 -20 40 40" aria-hidden="true"><rect x="-18" y="-12" width="5" height="26" rx="2" fill="#a86d3c" stroke="#2b2340" stroke-width="2"/><rect x="-14" y="-2" width="32" height="10" rx="3" fill="#7b61ff" stroke="#2b2340" stroke-width="2.5"/><ellipse cx="-6" cy="-4" rx="7" ry="4" fill="#fff" stroke="#2b2340" stroke-width="2"/></svg>Комната</button>
   <button type="button" data-r="play"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-15 15 V-10 M-8 15 V-10 M-15 -2 h7 M-15 7 h7" stroke="#2b2340" stroke-width="3"/><path d="M-8 -11 h5 Q3 7 17 11 v4 h-7 Q-2 10 -8 -5z" fill="#ffcc33" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/></svg>Игровая</button>
+  <button type="button" data-r="ballet"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-6 -16 h12 l-2 12 h-8z" fill="#ffb3cc" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><ellipse cy="0" rx="18" ry="6" fill="#fff" stroke="#2b2340" stroke-width="2.5"/><ellipse cy="-3" rx="13" ry="4.5" fill="#ffb3cc" stroke="#2b2340" stroke-width="2.5"/><path d="M-4 4 v12 M4 4 v12" stroke="#2b2340" stroke-width="3" stroke-linecap="round"/></svg>Балет</button>
   <button type="button" data-r="bath"><svg viewBox="-20 -20 40 40" aria-hidden="true"><ellipse cx="3" cy="6" rx="14" ry="9" fill="#ffcc33" stroke="#2b2340" stroke-width="2.5"/><circle cx="-5" cy="-6" r="8" fill="#ffcc33" stroke="#2b2340" stroke-width="2.5"/><path d="M-13 -7 l-6 2 l6 3z" fill="#ff8f3d" stroke="#2b2340" stroke-width="1.5"/><circle cx="-6" cy="-8" r="1.8" fill="#2b2340"/></svg>Ванная</button>
   <button type="button" data-r="park"><svg viewBox="-20 -20 40 40" aria-hidden="true"><rect x="-3" y="2" width="6" height="15" fill="#a86d3c" stroke="#2b2340" stroke-width="2"/><circle cy="-6" r="13" fill="#4caf50" stroke="#2b2340" stroke-width="2.5"/><circle cx="-5" cy="-10" r="4" fill="#8ad97a"/></svg>Прогулка</button>
  </nav>
@@ -230,7 +260,7 @@ const WALK=30000;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const clamp=v=>Math.max(0,Math.min(100,Number(v)||0));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sc=$('#scene'),gW=$('#girlW'),dW=$('#dogW'),bgG=$('#bg'),frontG=$('#front'),fxG=$('#fx'),itemsG=$('#items');
+const sc=$('#scene'),teachW=$('#teachW'),gW=$('#girlW'),dW=$('#dogW'),bgG=$('#bg'),frontG=$('#front'),fxG=$('#fx'),itemsG=$('#items');
 
 const DEF={girl:{food:70,sleep:75,joy:65},dog:{food:45,joy:55,clean:60},stars:0,names:{girl:'Лиза',dog:'Кира'},room:'kitchen',sound:true};
 let S;
@@ -240,7 +270,7 @@ function setState(raw){
   for(const k of ['girl','dog'])if(raw[k]&&typeof raw[k]==='object')for(const f in S[k])if(f in raw[k])S[k][f]=clamp(raw[k][f]);
   if(raw.names&&typeof raw.names==='object'){for(const f of ['girl','dog'])if(typeof raw.names[f]==='string'&&raw.names[f].trim())S.names[f]=raw.names[f].slice(0,14)}
   if(Number.isFinite(raw.stars))S.stars=Math.max(0,Math.floor(raw.stars));
-  if(['kitchen','room','bath','park','play'].includes(raw.room))S.room=raw.room;
+  if(['kitchen','room','bath','park','play','ballet'].includes(raw.room))S.room=raw.room;
   if(typeof raw.sound==='boolean')S.sound=raw.sound;
  }
 }
@@ -260,7 +290,9 @@ const sfx={
  yawn:()=>tone(330,.7,'sine',.05,-160),
  throw:()=>tone(400,.25,'triangle',.05,500),
  squeak:()=>{tone(1500,.07,'square',.03,500);tone(1300,.09,'square',.03,600,.1)},
- whee:()=>tone(950,.8,'sine',.06,-600)
+ whee:()=>tone(950,.8,'sine',.06,-600),
+ clap:()=>{for(let i=0;i<26;i++)tone(1400+Math.random()*2600,.03,'square',.014,0,i*.05+Math.random()*.03)},
+ tune:(n,st=.3)=>n.forEach((f,i)=>tone(f,st*.9,'triangle',.07,0,i*st))
 };
 
 /* ---------- icons ---------- */
@@ -291,6 +323,10 @@ const IC={
  slide:`<path d="M-15 15 V-10 M-8 15 V-10 M-15 -2 h7 M-15 7 h7" stroke="#4f7cff" stroke-width="3"/><path d="M-8 -11 h5 Q3 7 17 11 v4 h-7 Q-2 10 -8 -5z" fill="#ffcc33" ${O}/>`,
  pit:`<circle cx="-9" cy="-2" r="5.5" fill="#ff5d8f" ${O}/><circle cx="1" cy="-5" r="5.5" fill="#ffcc33" ${O}/><circle cx="10" cy="-1" r="5.5" fill="#4caf50" ${O}/><rect x="-17" y="1" width="34" height="14" rx="4" fill="#4f7cff" ${O}/>`,
  dogbed:`<ellipse cy="7" rx="18" ry="8" fill="#ff8f3d" ${O}/><ellipse cy="4" rx="11" ry="3.5" fill="#ffd2a8"/><text x="4" y="-4" font-size="14" font-weight="900" fill="#2b2340" font-family="Nunito,sans-serif">z</text>`,
+ plie:`<circle cy="-13" r="5.5" fill="#ffdcc2" ${O}/><path d="M0 -7 V3" stroke="#2b2340" stroke-width="3"/><path d="M-15 -4 H15" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M-3 5 L-10 11 L-7 17 M3 5 L10 11 L7 17" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cy="3" rx="12" ry="3.5" fill="#ffb3cc" ${O}/>`,
+ pirou:`<circle cy="-13" r="5.5" fill="#ffdcc2" ${O}/><path d="M0 -7 V3" stroke="#2b2340" stroke-width="3"/><path d="M-5 -6 Q0 -24 5 -6" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M0 5 V18 M0 7 L7 11 L1 13" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cy="3" rx="12" ry="3.5" fill="#ffb3cc" ${O}/><path d=\"M-15 12 a15 6 0 0 0 30 0\" stroke=\"#ff5d8f\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M15 12 l-1 -6 l-5 4z\" fill=\"#ff5d8f\"/>`,
+ jump:`<circle cy="-13" r="5.5" fill="#ffdcc2" ${O}/><path d="M0 -7 V3" stroke="#2b2340" stroke-width="3"/><path d="M-3 -5 L-14 -15 M3 -5 L14 -15" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M-2 5 L-17 11 M2 5 L17 11" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cy="3" rx="12" ry="3.5" fill="#ffb3cc" ${O}/>`,
+ bow:`<circle cy="-13" r="5.5" fill="#ffdcc2" ${O}/><path d="M0 -7 V3" stroke="#2b2340" stroke-width="3"/><path d="M-3 -5 L-13 4 M3 -5 L13 4" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M-2 5 L2 17 M2 5 L-6 16" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cy="3" rx="12" ry="3.5" fill="#ffb3cc" ${O}/>`,
  face:`<circle r="13" fill="#ffdcc2" ${O}/><path d="M-6 3 q6 6 12 0" stroke="#2b2340" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-3" r="2" fill="#2b2340"/><circle cx="5" cy="-3" r="2" fill="#2b2340"/><path d="M12 -16 q6 7 0 12 q-6 -5 0 -12z" fill="#4fb3ff" ${O}/>`
 };
 const icon=k=>`<svg viewBox="-20 -20 40 40" aria-hidden="true">${IC[k]}</svg>`;
@@ -341,6 +377,19 @@ const ROOMS={
   <path d="M656 300 h134 v52 h-134 q-10 -26 0 -52z" fill="#7b61ff" stroke="#2b2340" stroke-width="3"/>${[680,712,744,772].map((x,i)=>`<circle cx="${x}" cy="${318+(i%2)*14}" r="5" fill="#fff" opacity=".7"/>`).join('')}
   <ellipse cx="190" cy="456" rx="74" ry="20" fill="#ff5d8f" stroke="#2b2340" stroke-width="3"/><ellipse cx="190" cy="450" rx="56" ry="11" fill="#ffc2d4"/>
   <g id="ball" style="transform:translate(430px,446px)"><circle r="16" fill="#ffcc33" stroke="#2b2340" stroke-width="3"/><path d="M-15 -4 q15 9 30 0" stroke="#ff5d8f" stroke-width="4" fill="none"/></g>`,
+ ballet:()=>`<rect width="800" height="400" fill="#ffd3e0"/><rect width="800" height="400" fill="url(#dots)"/>
+  <rect y="262" width="800" height="138" fill="#fff0f5"/>${[20,180,340,500,660].map(x=>`<rect x="${x+8}" y="282" width="134" height="98" rx="8" fill="none" stroke="#f4b8cb" stroke-width="4"/>`).join('')}
+  ${floor('#e3b77d')}
+  <rect x="236" y="12" width="328" height="48" rx="14" fill="#fff" stroke="#2b2340" stroke-width="3"/><text x="400" y="45" text-anchor="middle" font-size="27" font-weight="900" fill="#c9356f" font-family="Nunito,sans-serif">Балетная школа</text>
+  ${[170,326,482].map(x=>`<rect x="${x}" y="76" width="148" height="226" rx="12" fill="#fff" stroke="#2b2340" stroke-width="3"/><rect x="${x+10}" y="86" width="128" height="206" rx="6" fill="url(#glass)"/><path d="M${x+24} ${130} l50 -32 M${x+30} ${176} l80 -52" stroke="#fff" stroke-width="7" opacity=".6" stroke-linecap="round"/>`).join('')}
+  <rect x="40" y="90" width="100" height="124" rx="6" fill="#fff" stroke="#2b2340" stroke-width="3"/>
+  <g transform="translate(90 160)"><path d="M-14 -10 Q-34 -42 -10 -48 M16 -8 Q36 -40 12 -46" stroke="#ff5d8f" stroke-width="3" fill="none"/><path d="M-30 22 Q-34 -8 -18 -24 Q-6 -30 -5 -16 Q-6 8 -14 24Z" fill="#ffb3cc" stroke="#2b2340" stroke-width="2.5"/><path d="M8 24 Q4 -6 18 -22 Q30 -28 31 -14 Q30 10 22 24Z" fill="#ffb3cc" stroke="#2b2340" stroke-width="2.5"/></g>
+  ${win(660,80,110,150)}
+  ${[[60,250],[400,250],[740,250]].map(([x,y])=>`<rect x="${x-4}" y="${y}" width="8" height="36" fill="#9fb2c4" stroke="#2b2340" stroke-width="2"/>`).join('')}
+  <rect x="40" y="238" width="720" height="14" rx="7" fill="#c98950" stroke="#2b2340" stroke-width="3"/>
+  <text x="150" y="70" font-size="34" fill="#c9356f" font-family="sans-serif">♪</text><text x="600" y="62" font-size="30" fill="#c9356f" font-family="sans-serif">♫</text>
+  <ellipse cx="690" cy="456" rx="74" ry="16" fill="#c9b6ff" stroke="#2b2340" stroke-width="3"/><ellipse cx="690" cy="456" rx="54" ry="9" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/>
+  ${[310,400,490].map(x=>`<path d="M${x} 424 h90 l10 22 h-110z" fill="#4f8ef7" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><rect x="${x-10}" y="446" width="110" height="18" fill="#3557c9" stroke="#2b2340" stroke-width="3"/><path d="M${x+6} 435 h88" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>`).join('')}`,
  play:()=>{const fy=x=>{const L=x<=400,t=L?x/400:(x-400)/400,a=L?26:30,c=L?30:26;return (1-t)**2*a+2*(1-t)*t*70+t**2*c};
   const cols=['#ff5d8f','#ffcc33','#4f7cff','#4caf50','#ff8f3d'];
   const balls=Array.from({length:24},(_,i)=>`<circle cx="${484+(i*37)%152}" cy="${364+(i*13)%20}" r="11" fill="${cols[i%5]}" stroke="#2b2340" stroke-width="2"/>`).join('');
@@ -382,17 +431,17 @@ const FRONT={
  bath:`<path d="M466 304 H784 V340 Q784 402 724 402 H526 Q466 402 466 340Z" fill="#fff" stroke="#2b2340" stroke-width="3"/><rect x="458" y="296" width="334" height="16" rx="8" fill="#fff" stroke="#2b2340" stroke-width="3"/><path d="M522 400 l-8 26 h18 l4 -26z M726 400 l8 26 h-18 l-4 -26z" fill="#ffcc33" stroke="#2b2340" stroke-width="2.5"/>
   <g transform="translate(500 284) scale(1.1)"><ellipse cx="3" cy="6" rx="14" ry="9" fill="#ffcc33" ${O}/><circle cx="-5" cy="-6" r="8" fill="#ffcc33" ${O}/><path d="M-13 -7 l-6 2 l6 3z" fill="#ff8f3d" stroke="#2b2340" stroke-width="1.5"/><circle cx="-6" cy="-8" r="1.8" fill="#2b2340"/></g>`
 };
-const HOME={kitchen:{g:[250,440,1],d:[470,446,-1]},room:{g:[330,440,1],d:[480,446,-1]},bath:{g:[250,440,1],d:[390,446,-1]},park:{g:[290,440,1],d:[470,446,1]},play:{g:[240,440,1],d:[400,446,-1]}};
+const HOME={kitchen:{g:[250,440,1],d:[470,446,-1]},room:{g:[330,440,1],d:[480,446,-1]},bath:{g:[250,440,1],d:[390,446,-1]},park:{g:[290,440,1],d:[470,446,1]},play:{g:[240,440,1],d:[400,446,-1]},ballet:{g:[450,440,1],d:[690,446,-1]}};
 
 /* ---------- placement ---------- */
-const P={girl:{x:260,y:440,d:1},dog:{x:480,y:446,d:-1}};
+const P={girl:{x:260,y:440,d:1},dog:{x:480,y:446,d:-1},teach:{x:200,y:440,d:1}};
 function put(who,x,y,d,instant,extra=''){const p=P[who];p.x=x;p.y=y??p.y;if(d)p.d=d;const el=who==='girl'?gW:dW;if(instant)el.style.transition='none';el.style.transform=`translate(${p.x}px,${p.y}px) ${extra} scale(${p.d},1)`;if(instant){el.getBoundingClientRect();el.style.transition=''}}
 async function go(who,x,y,d){const el=who==='girl'?gW:dW;const p=P[who];if(Math.abs(x-p.x)>4||(y!=null&&Math.abs(y-p.y)>4)){el.classList.add('walk');put(who,x,y,x>p.x?1:-1);await wait(900);el.classList.remove('walk')}if(d&&d!==P[who].d){put(who,x,y,d);await wait(350)}}
 function home(instant=true){const h=HOME[S.room];put('girl',h.g[0],h.g[1],h.g[2],instant);put('dog',h.d[0],h.d[1],h.d[2],instant)}
 
 /* ---------- speech & effects ---------- */
 const sayT={};
-function say(who,text,ms=2600){const g=$(who==='girl'?'#sayGirl':'#sayDog');const p=P[who];const w=Math.min(400,text.length*11.6+40);const hx=who==='girl'?p.x:p.x+62*p.d;let top=who==='girl'?p.y-316:p.y-206;const cx=Math.max(w/2+8,Math.min(792-w/2,hx));top=Math.max(8,top);const tx=Math.max(cx-w/2+24,Math.min(cx+w/2-24,hx));
+function say(who,text,ms=2600){const g=$({girl:'#sayGirl',dog:'#sayDog',teach:'#sayTeach'}[who]);const p=P[who];const w=Math.min(400,text.length*11.6+40);const hx=who==='dog'?p.x+62*p.d:p.x;let top=p.y+{girl:-316,dog:-206,teach:-370}[who];const cx=Math.max(w/2+8,Math.min(792-w/2,hx));top=Math.max(8,top);const tx=Math.max(cx-w/2+24,Math.min(cx+w/2-24,hx));
  g.innerHTML=`<rect x="${cx-w/2}" y="${top}" width="${w}" height="48" rx="22" fill="#fff" stroke="#2b2340" stroke-width="3"/><path d="M${tx-10} ${top+45} l8 18 l12 -18" fill="#fff" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><rect x="${tx-12}" y="${top+38}" width="26" height="8" fill="#fff"/><text x="${cx}" y="${top+31}" text-anchor="middle" font-size="21" font-weight="800" fill="#2b2340" font-family="Nunito, sans-serif">${esc(text)}</text>`;
  clearTimeout(sayT[who]);sayT[who]=setTimeout(()=>g.innerHTML='',ms)}
 function fxEl(html,x,y,parent=fxG){const g=document.createElementNS(NS,'g');g.innerHTML=html;g.style.transform=`translate(${x}px,${y}px)`;parent.appendChild(g);return g}
@@ -425,7 +474,7 @@ function drawLeash(){const l=$('#leash');if(!leash){l.setAttribute('d','');retur
 
 function setRoom(r){S.room=r;mode='';leash=false;foam=0;sc.classList.remove('rub');
  bgG.innerHTML=ROOMS[r]();frontG.innerHTML=FRONT[r]||'';fxG.innerHTML='';itemsG.innerHTML='';$('#zz').innerHTML='';$('#night').setAttribute('opacity','0');
- for(const el of [gW,dW])el.classList.remove('sleep','walk','eat','carry','shake');
+ for(const el of [gW,dW])el.classList.remove('sleep','walk','eat','carry','shake');gW.classList.toggle('ballet',r==='ballet');teachW.setAttribute('display',r==='ballet'?'inline':'none');if(r==='ballet')setTimeout(()=>{if(S.room==='ballet')say('teach',`Здравствуй, ${S.names.girl}! Начнём урок!`)},400);
  home(true);drawLeash();
  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',String(b.dataset.r===r));
  mood();panel();save()}
@@ -495,6 +544,38 @@ async function dogRest(){say('girl',`${S.names.dog}, отдохни!`);await go(
  $('#zz').innerHTML=[0,.8].map((dl,i)=>`<text class="z" x="${676+i*14}" y="${384-i*8}" font-size="30" font-weight="900" fill="#fff" stroke="#2b2340" stroke-width="5" paint-order="stroke" font-family="Nunito,sans-serif" style="animation-delay:${dl}s">z</text>`).join('');
  await wait(2800);dW.classList.remove('sleep');$('#zz').innerHTML='';add('dog','joy',8);hearts(...dogHead());reward(1,...dogHead());say('dog','Гав! Я отдохнула!');sfx.woof();await wait(600);await go('dog',HOME.play.d[0],446,-1)}
 
+const parts=el=>({gb:el.querySelector('.gb'),aL:el.querySelector('.armL'),aR:el.querySelector('.armR'),l1:el.querySelector('.lg1'),l2:el.querySelector('.lg2')});
+const GP=parts(gW),TP=parts(teachW),dB=dW.querySelector('.db');
+const an=(el,kf,ms,easing='ease-in-out')=>el.animate(kf,{duration:ms,easing}).finished.catch(()=>{});
+const armK=(deg,ms,c)=>Promise.all([an(c.aL,[{transform:'rotate(0)'},{transform:`rotate(${deg}deg)`,offset:.2},{transform:`rotate(${deg}deg)`,offset:.8},{transform:'rotate(0)'}],ms),an(c.aR,[{transform:'rotate(0)'},{transform:`rotate(${-deg}deg)`,offset:.2},{transform:`rotate(${-deg}deg)`,offset:.8},{transform:'rotate(0)'}],ms)]);
+const MOVES={
+ plie:{n:'Плие',notes:[523,659,784,659],go:(ms,c)=>Promise.all([armK(70,ms,c),an(c.gb,[{transform:'none'},{transform:'translateY(14px) scaleY(.93)',offset:.3},{transform:'none',offset:.5},{transform:'translateY(14px) scaleY(.93)',offset:.75},{transform:'none'}],ms)])},
+ pirou:{n:'Пируэт',notes:[784,880,988,1047],go:(ms,c)=>Promise.all([armK(155,ms,c),an(c.gb,[{transform:'none'},{transform:'translateY(-8px) scaleX(-1)',offset:.25},{transform:'translateY(-8px) scaleX(1)',offset:.5},{transform:'translateY(-8px) scaleX(-1)',offset:.75},{transform:'none'}],ms)])},
+ jump:{n:'Прыжок',notes:[523,784,1047],go:(ms,c)=>Promise.all([armK(125,ms,c),an(c.gb,[{transform:'none'},{transform:'translateY(10px)',offset:.15},{transform:'translateY(-95px)',offset:.5},{transform:'translateY(0)',offset:.85},{transform:'none'}],ms),an(c.l1,[{transform:'rotate(0)'},{transform:'rotate(38deg)',offset:.5},{transform:'rotate(0)'}],ms),an(c.l2,[{transform:'rotate(0)'},{transform:'rotate(-38deg)',offset:.5},{transform:'rotate(0)'}],ms)])},
+ bow:{n:'Поклон',notes:[784,659,523],go:(ms,c)=>Promise.all([armK(35,ms,c),an(c.gb,[{transform:'none'},{transform:'translateY(12px) rotate(-7deg)',offset:.4},{transform:'translateY(12px) rotate(-7deg)',offset:.7},{transform:'none'}],ms),an(c.l2,[{transform:'rotate(0)'},{transform:'rotate(18deg)',offset:.4},{transform:'rotate(18deg)',offset:.7},{transform:'rotate(0)'}],ms)])}
+};
+const MK=Object.keys(MOVES);
+async function doMove(k,ms=1500,c=GP){const m=MOVES[k];sfx.tune(m.notes,ms/1000/(m.notes.length+1));await m.go(ms,c)}
+const PRAISE=['Молодец!','Носочек тянем!','Спинка ровная!','Очень красиво!','Легко, как пёрышко!'];
+async function freeMove(k){const p=[];p.push(doMove(k));
+ if(k==='pirou')p.push(an(dB,[{transform:'none'},{transform:'scaleX(-1)',offset:.33},{transform:'scaleX(1)',offset:.66},{transform:'none'}],1500));
+ if(k==='jump')p.push(an(dB,[{transform:'none'},{transform:'translateY(-50px)',offset:.5},{transform:'none'}],1500));
+ await Promise.all(p);add('girl','joy',4);add('girl','food',-1);
+ say('teach',PRAISE[Math.floor(Math.random()*PRAISE.length)],1800);if(k!=='bow'&&Math.random()<.4){sfx.woof();say('dog','Гав! Красиво!',1600)}}
+let dance={len:3,seq:[],i:0,ph:'',hi:-1};
+async function showSeq(){dance.ph='show';dance.i=0;panel();say('teach','Смотри внимательно!',1600);await wait(1300);
+ for(let j=0;j<dance.seq.length;j++){dance.hi=j;panel();say('teach',MOVES[dance.seq[j]].n+'!',1200);await doMove(dance.seq[j],1300,TP);await wait(250)}
+ dance.hi=-1;dance.ph='input';say('teach',`Теперь ты, ${S.names.girl}!`,2200)}
+async function startDance(){mode='dance';dance.seq=Array.from({length:dance.len},()=>MK[Math.floor(Math.random()*MK.length)]);await showSeq()}
+async function danceIn(k){if(dance.ph!=='input')return;await doMove(k,1100);
+ if(k!==dance.seq[dance.i]){say('teach','Ничего страшного! Ещё раз!');sfx.tune([392,330],.25);await wait(1500);await showSeq();return}
+ dance.i++;if(dance.i<dance.seq.length)return;
+ dance.ph='done';sfx.clap();hearts(P.girl.x,P.girl.y-260,5);add('girl','joy',15);add('girl','food',-4);add('girl','sleep',-3);add('dog','joy',6);
+ reward(dance.len-1,P.girl.x-70,P.girl.y-260);say('teach',`Браво, ${S.names.girl}!`);say('girl','Получилось!');
+ an(dB,[{transform:'none'},{transform:'translateY(-50px)',offset:.5},{transform:'none'}],700);setTimeout(()=>{sfx.woof();say('dog','Гав-гав! Браво!')},700);
+ dance.len=Math.min(7,dance.len+1)}
+function stopDance(){mode='';dance.ph='';dance.hi=-1;say('teach','Урок окончен! До свидания!')}
+
 /* ---------- walk ---------- */
 let wRaf=0,wLast=0,wTime=0,wOff=0,spawnT=0,items=[],nid=0;
 function startWalk(){if(!leash)return;mode='walk';wTime=0;wOff=0;spawnT=500;items=[];itemsG.innerHTML='';gW.classList.add('walk');dW.classList.add('walk');say('girl','Пойдём гулять!');wLast=performance.now();cancelAnimationFrame(wRaf);wRaf=requestAnimationFrame(wStep)}
@@ -522,18 +603,25 @@ const B=(a,ic,label,cls='')=>`<button type="button" data-a="${a}" class="${cls}"
 function panel(){const r=S.room;let h='';
  if(mode==='sleep')h=`<p>Тсс... все спят. Бодрость растёт.</p><div class="btns">${B('wake','sun','Разбудить')}</div>`;
  else if(mode==='foam')h=`<p>Три собачку пальцем или мышкой: нужно много пены!</p><div class="prog"><i id="fp" style="width:${Math.min(100,foam/22*100)}%"></i></div>${foam>=22?`<div class="btns">${B('rinse','shower','Смыть пену','go')}</div>`:''}`;
+ else if(mode==='dance'){const cells=dance.seq.map((k,j)=>{const show=dance.ph==='show'||dance.ph==='done';const cls=dance.ph==='show'?(j===dance.hi?'on':''):(j<dance.i?'ok':'');return `<span class="${cls}">${show||j<dance.i?icon(k):'?'}</span>`}).join('');
+  const tip=dance.ph==='show'?'Смотри, что показывает учительница!':dance.ph==='input'?'Нажимай движения в том же порядке!':'Ура! Танец выучен!';
+  h=`<p>${tip}</p><div class="seq">${cells}</div>${dance.ph==='done'?`<div class="btns">${B('dnext','star','Новый танец','go')}${B('dstop','home','Закончить')}</div>`:`<div class="btns">${MK.map(k=>B('d-'+k,k,MOVES[k].n)).join('')}</div><div class="btns">${B('dstop','home','Закончить урок')}</div>`}`}
  else if(mode==='walk')h=`<p>Нажимай на косточки, цветы, бабочек и звёзды!</p><div class="prog"><i id="wp"></i></div><div class="btns">${B('home','home','Домой')}</div>`;
  else if(r==='kitchen')h=`<div><h3>Кормим девочку</h3><div class="btns">${B('porridge','porridge','Каша')}${B('apple','apple','Яблоко')}${B('pancakes','pancakes','Блинчики')}${B('soup','soup','Суп')}</div></div><div><h3>Кормим собаку</h3><div class="btns">${B('kibble','kibble','Корм')}${B('bone','bone','Косточка')}${B('water','water','Водичка')}</div></div>`;
  else if(r==='room')h=`<div><h3>Играем и отдыхаем</h3><div class="btns">${B('ball','ball','Кинуть мячик')}${B('book','book','Почитать')}${B('pet','heart','Погладить')}${B('sleep','moon','Спать')}</div></div>`;
+ else if(r==='ballet')h=`<div><h3>Танцуем</h3><div class="btns">${MK.map(k=>B('m-'+k,k,MOVES[k].n)).join('')}</div></div><div><h3>Урок балета</h3><div class="btns">${B('dance','star','Повтори танец','go')}</div></div>`;
  else if(r==='play')h=`<div><h3>Игровая комната</h3><div class="btns">${B('slide','slide','Горка')}${B('pit','pit','Шарики')}${B('dball','dball','Особый мячик')}${B('rest','dogbed','Лежанка')}</div></div>`;
  else if(r==='bath')h=`<div><h3>Купаемся</h3><div class="btns">${B('wash','bubbles','Помыть собаку')}${B('brush','brush','Причесать')}${B('face','face','Умыться')}</div></div>`;
  else h=`<div><h3>Прогулка в парке</h3><div class="btns">${leash?B('walk','paw','Гулять!','go'):B('leash','leash','Надеть поводок','go')}${B('pet','heart','Погладить')}</div></div>${leash?'':'<p>Сначала надень поводок.</p>'}`;
- const a=$('#acts');a.innerHTML=h;a.classList.toggle('busy',busy);
+ const a=$('#acts');a.innerHTML=h;a.classList.toggle('busy',busy&&!(mode==='dance'&&dance.ph==='input'));
  for(const b of document.querySelectorAll('.tabs button'))b.disabled=busy||!!mode}
 const ACT={porridge:()=>eat('porridge',30,6,'Вкусная каша!'),apple:()=>eat('apple',15,4,'Хрум-хрум!'),pancakes:()=>eat('pancakes',25,12,'Ура, блинчики!'),soup:()=>eat('soup',35,3,'Горячий суп!'),
- kibble:feedDog,bone:giveBone,water:giveWater,ball:throwBall,book:readBook,pet:petDog,sleep:goSleep,wake:wakeUp,wash:startBath,rinse:rinse,brush:brushDog,face:washFace,leash:putLeash,slide:slideDown,pit:ballPit,dball:dogBall,rest:dogRest,walk:startWalk,home:endWalk};
+ kibble:feedDog,bone:giveBone,water:giveWater,ball:throwBall,book:readBook,pet:petDog,sleep:goSleep,wake:wakeUp,wash:startBath,rinse:rinse,brush:brushDog,face:washFace,leash:putLeash,slide:slideDown,dance:startDance,dnext:startDance,dstop:stopDance,pit:ballPit,dball:dogBall,rest:dogRest,walk:startWalk,home:endWalk};
 async function run(fn){if(!fn||busy)return;busy=true;panel();try{await fn()}catch(err){console.error(err)}busy=false;mood();panel();save()}
-$('#acts').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;audio();run(ACT[b.dataset.a])});
+$('#acts').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;audio();const a=b.dataset.a;
+ if(a.startsWith('m-'))return run(()=>freeMove(a.slice(2)));
+ if(a.startsWith('d-')){if(busy&&!(dance.ph==='input'))return;if(dance.ph!=='input')return;dance.ph='wait';busy=true;panel();(async()=>{try{dance.ph='input';await danceIn(a.slice(2))}catch(err){console.error(err)}busy=false;panel();save()})();return}
+ run(ACT[a])});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b||busy||mode)return;audio();setRoom(b.dataset.r)});
 dW.addEventListener('click',()=>{if(busy||(mode&&mode!=='walk'))return;audio();run(petDog)});
 gW.addEventListener('click',()=>{if(busy||mode==='sleep')return;audio();girlTalk()});
