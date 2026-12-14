@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Лиза и Кира</title>
-<meta name="claude:search" content="Детская игра про заботу: девочка Лиза и её собака-долматинец Кира живут в уютном доме. Игрок кормит их на кухне, играет с мячиком и укладывает спать в комнате, катается с горки и прыгает в бассейн с шариками в игровой, переодевается в гардеробной (на прогулку только в уличном, на балет только в балетном), танцует в балетной школе на матах у зеркал и станка, повторяя движения за учительницей, моет собаку в ванной и гуляет с ней в парке, собирая звёздочки. Яркие нарисованные комнаты, милые персонажи с обводкой и крупные кнопки. Похоже на тамагочи или игру про питомца.">
+<meta name="claude:search" content="Детская игра про заботу: девочка Лиза и её собака-долматинец Кира живут в уютном доме. Игрок кормит их на кухне, играет с мячиком и укладывает спать в комнате, катается с горки и прыгает в бассейн с шариками в игровой, переодевается в гардеробной (на прогулку только в уличном, на балет только в балетном), танцует в балетной школе на матах у зеркал и станка, повторяя движения за учительницей, моет собаку в ванной, гуляет с ней в парке, собирая звёздочки, а на конюшне кормит лошадку сеном, поит водой, надевает седло и катается на ней шагом, галопом и с прыжками через барьер. Яркие нарисованные комнаты, милые персонажи с обводкой и крупные кнопки. Похоже на тамагочи или игру про питомца.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -85,6 +85,16 @@ input:focus-visible{outline:4px solid var(--pink)}
 .seq span.on{background:#ffd34d;transform:scale(1.12)}
 .seq span.ok{background:#7ee08a}
 @keyframes breathe{50%{transform:translateY(-2px)}}
+#horseW{transition:transform .9s ease-in-out;cursor:pointer}
+.hsad{display:none}#horseW.saddled .hsad{display:inline}
+.hhead{transition:transform .5s ease-in-out}
+.hmuzzle{transform-box:fill-box;transform-origin:50% 0}
+.munch .hmuzzle{animation:munch .18s ease-in-out infinite alternate}
+@keyframes munch{to{transform:translateY(4px) rotate(4deg)}}
+.htail{transform-box:fill-box;transform-origin:90% 0;animation:swish 1.8s ease-in-out infinite alternate}
+@keyframes swish{from{transform:rotate(-6deg)}to{transform:rotate(9deg)}}
+.gallop .lg1,.gallop .lg2,.gallop .gb{animation-duration:.18s!important}
+.rleg{display:none}#girlW.ride .lg,#girlW.ride>ellipse{display:none}#girlW.ride .rleg{display:inline}
 .lg,.dl{transform-box:fill-box;transform-origin:50% 0}
 .walk .lg1,.walk .dl1{animation:step .36s ease-in-out infinite alternate}
 .walk .lg2,.walk .dl2{animation:step .36s ease-in-out infinite alternate-reverse}
@@ -133,6 +143,13 @@ input:focus-visible{outline:4px solid var(--pink)}
    <div class="row"><span>Радость</span><div class="bar"><i id="dog-joy" style="background:#ffbf1f"></i></div></div>
    <div class="row"><span>Чистота</span><div class="bar"><i id="dog-clean" style="background:#36b7e8"></i></div></div>
   </div>
+  <div class="card">
+   <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="50" fill="#d8f5c8"/><path d="M-26 50 Q-30 4 -4 -22 L-2 -40 L8 -26 Q30 -18 34 8 Q36 22 24 22 Q14 14 6 16 Q4 34 10 50Z" fill="#d9a066" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><path d="M-26 50 Q-36 2 -4 -28 Q-2 -18 -8 -14 Q-20 10 -14 50Z" fill="#6b3e22" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="26" cy="12" rx="10" ry="9" fill="#e8bb85" stroke="#2b2340" stroke-width="2.5"/><circle cx="29" cy="10" r="2" fill="#2b2340"/><ellipse cx="10" cy="-8" rx="4" ry="5" fill="#2b2340"/><circle cx="11" cy="-10" r="1.5" fill="#fff"/><path d="M6 -22 Q18 -8 26 4" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+   <h2>Лошадка</h2>
+   <div class="row"><span>Сытость</span><div class="bar"><i id="horse-food" style="background:#e0b23a"></i></div></div>
+   <div class="row"><span>Водичка</span><div class="bar"><i id="horse-drink" style="background:#36b7e8"></i></div></div>
+   <div class="row"><span>Радость</span><div class="bar"><i id="horse-joy" style="background:#ff5d8f"></i></div></div>
+  </div>
  </section>
 
  <div class="left">
@@ -149,6 +166,40 @@ input:focus-visible{outline:4px solid var(--pink)}
    </defs>
    <g id="bg"></g>
    <path id="leash" d="" fill="none" stroke="#ff5d8f" stroke-width="5" stroke-linecap="round"/>
+
+   <g id="horseW" style="transform:translate(560px,446px) scale(-1,1)" display="none">
+    <ellipse rx="112" ry="10" fill="#000" opacity=".15"/>
+    <g class="gb">
+     <g class="lg lg2"><rect x="-74" y="-136" width="19" height="124" rx="9" fill="#bf8a4f" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><rect x="-76" y="-18" width="23" height="16" rx="4" fill="#4a3020" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/></g>
+     <g class="lg lg1"><rect x="50" y="-136" width="19" height="124" rx="9" fill="#bf8a4f" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><rect x="48" y="-18" width="23" height="16" rx="4" fill="#4a3020" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/></g>
+     <g class="htail"><path d="M-92 -188 Q-140 -164 -132 -98 Q-128 -66 -112 -50 Q-104 -86 -106 -116 Q-104 -150 -82 -172Z" fill="#6b3e22" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><path d="M-106 -166 Q-124 -134 -118 -92" stroke="#94603a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+     <g class="lg lg1"><rect x="-50" y="-136" width="19" height="124" rx="9" fill="#d9a066" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><rect x="-52" y="-18" width="23" height="16" rx="4" fill="#4a3020" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/></g>
+     <g class="lg lg2"><rect x="66" y="-136" width="19" height="124" rx="9" fill="#d9a066" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><rect x="64" y="-18" width="23" height="16" rx="4" fill="#4a3020" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/></g>
+     <ellipse cy="-160" rx="100" ry="44" fill="#d9a066" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M-60 -134 Q0 -118 60 -134" stroke="#c48a4f" stroke-width="5" fill="none" stroke-linecap="round"/>
+     <g class="hsad">
+      <rect x="-36" y="-202" width="66" height="60" rx="8" fill="#ff8fb1" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="-20" y="-190" width="34" height="34" rx="4" fill="#fff" stroke="#2b2340" stroke-width="2.5"/>
+      <path d="M-3 -161 C-16 -169 -12 -184 -3 -177 C6 -184 10 -169 -3 -161Z" fill="#ff5d8f" stroke="#2b2340" stroke-width="2"/>
+      <path d="M-3 -142 V-134" stroke="#2b2340" stroke-width="3"/><path d="M-12 -134 h18 v5 a9 6 0 0 1 -18 0z" fill="#c9d3de" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-46 -200 Q-44 -218 -24 -210 Q-4 -204 16 -210 Q30 -224 38 -204 Q-4 -194 -46 -200Z" fill="#8a5232" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+     </g>
+     <g transform="translate(62 -178)"><g class="hhead">
+      <path d="M-30 20 Q-26 -30 26 -86 L66 -62 Q34 -24 30 22Z" fill="#d9a066" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M58 -94 L60 -126 L72 -98Z" fill="#bf8a4f" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="88" cy="-66" rx="46" ry="24" transform="rotate(32 88 -66)" fill="#d9a066" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M68 -88 Q94 -72 106 -54" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <g class="hmuzzle"><ellipse cx="118" cy="-46" rx="22" ry="19" fill="#e8bb85" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><ellipse cx="128" cy="-50" rx="3" ry="4.5" fill="#2b2340" transform="rotate(30 128 -50)"/><path d="M104 -33 Q116 -26 127 -34" stroke="#2b2340" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+      <path d="M46 -92 L50 -126 L64 -96Z" fill="#d9a066" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><path d="M51 -100 L52 -116 L59 -99Z" fill="#ff8fb1"/>
+      <path d="M-32 16 Q-44 -34 16 -100 L30 -92 Q4 -66 -4 -42 Q-12 -16 -14 18Z" fill="#6b3e22" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-34 -6 l-12 4 l11 6Z M-30 -36 l-12 0 l9 8Z M-16 -62 l-10 -4 l5 10Z M2 -84 l-8 -8 l1 11Z" fill="#6b3e22" stroke="#2b2340" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M48 -100 Q66 -96 62 -78 Q74 -88 72 -102Z" fill="#6b3e22" stroke="#2b2340" stroke-width="2" stroke-linejoin="round"/>
+      <g class="eyes"><ellipse cx="76" cy="-76" rx="6" ry="7.5" fill="#2b2340"/><circle cx="78" cy="-79" r="2.2" fill="#fff"/></g>
+      <path d="M69 -86 q6 -4 13 0" stroke="#2b2340" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="96" cy="-56" r="6" fill="#ff8a8a" opacity=".5"/>
+     </g></g>
+    </g>
+   </g>
 
    <g id="dogW" style="transform:translate(480px,446px) scale(-1,1)">
     <ellipse cx="6" rx="72" ry="9" fill="#000" opacity=".15"/>
@@ -185,6 +236,7 @@ input:focus-visible{outline:4px solid var(--pink)}
      <path d="M-54 -196 Q-58 -150 -52 -142 L52 -142 Q58 -150 54 -196Z" fill="#8a5232" stroke="#2b2340" stroke-width="3"/>
      <g class="lg lg1"><rect x="-17" y="-72" width="12" height="64" rx="6" fill="#ffdcc2" stroke="#2b2340" stroke-width="2.5"/><rect class="oset o-street" x="-20" y="-84" width="18" height="62" rx="7" fill="#2f7d4f" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><path class="oset o-ballet" d="M-18 -34 L-4 -24 M-18 -24 L-4 -34" stroke="#ff5d8f" stroke-width="3" stroke-linecap="round"/><ellipse class="oset o-home" cx="-13" cy="-7" rx="13" ry="9" fill="#ff5d8f" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><ellipse class="oset o-blue" cx="-13" cy="-7" rx="13" ry="9" fill="#3b6fe0" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><ellipse class="oset o-plaid" cx="-13" cy="-7" rx="13" ry="9" fill="#2b4a9c" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><ellipse class="oset o-ballet" cx="-13" cy="-7" rx="13" ry="9" fill="#ffb3cc" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><g class="oset o-street"><rect x="-20" y="-28" width="18" height="20" rx="5" fill="#8a5232" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-16" cy="-7" rx="15" ry="8" fill="#8a5232" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/></g></g>
      <g class="lg lg2"><rect x="5" y="-72" width="12" height="64" rx="6" fill="#ffdcc2" stroke="#2b2340" stroke-width="2.5"/><rect class="oset o-street" x="2" y="-84" width="18" height="62" rx="7" fill="#2f7d4f" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><path class="oset o-ballet" d="M4 -34 L18 -24 M4 -24 L18 -34" stroke="#ff5d8f" stroke-width="3" stroke-linecap="round"/><ellipse class="oset o-home" cx="13" cy="-7" rx="13" ry="9" fill="#ff5d8f" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><ellipse class="oset o-blue" cx="13" cy="-7" rx="13" ry="9" fill="#3b6fe0" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><ellipse class="oset o-plaid" cx="13" cy="-7" rx="13" ry="9" fill="#2b4a9c" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><ellipse class="oset o-ballet" cx="13" cy="-7" rx="13" ry="9" fill="#ffb3cc" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><g class="oset o-street"><rect x="2" y="-28" width="18" height="20" rx="5" fill="#8a5232" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><ellipse cx="16" cy="-7" rx="15" ry="8" fill="#8a5232" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/></g></g>
+     <g class="rleg"><path d="M-4 -70 Q12 -62 26 -62 L28 -20" stroke="#2b2340" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 -70 Q12 -62 26 -62 L28 -20" stroke="#ffdcc2" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="oset o-street" d="M-4 -70 Q12 -62 26 -62 L28 -20" stroke="#2f7d4f" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="34" cy="-14" rx="13" ry="8" fill="#ff5d8f" stroke="#2b2340" stroke-width="3"/></g>
      <g class="armL"><path d="M-30 -146 Q-46 -128 -44 -100" stroke="#2b2340" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M-30 -146 Q-46 -128 -44 -100" stroke="#ffdcc2" stroke-width="8" fill="none" stroke-linecap="round"/><path class="oset o-street" d="M-30 -146 Q-46 -128 -45 -110" stroke="#2b2340" stroke-width="17" fill="none" stroke-linecap="round"/><path class="oset o-street" d="M-30 -146 Q-46 -128 -45 -110" stroke="#3fae6a" stroke-width="11" fill="none" stroke-linecap="round"/></g>
      <g class="armR"><path d="M30 -146 Q46 -128 44 -100" stroke="#2b2340" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M30 -146 Q46 -128 44 -100" stroke="#ffdcc2" stroke-width="8" fill="none" stroke-linecap="round"/><path class="oset o-street" d="M30 -146 Q46 -128 45 -110" stroke="#2b2340" stroke-width="17" fill="none" stroke-linecap="round"/><path class="oset o-street" d="M30 -146 Q46 -128 45 -110" stroke="#3fae6a" stroke-width="11" fill="none" stroke-linecap="round"/></g>
      <g class="oset o-home"><path d="M-28 -114 L28 -114 L54 -66 Q0 -56 -54 -66Z" fill="#4f7cff" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><path d="M-14 -112 L-26 -64 M0 -112 L0 -60 M14 -112 L26 -64 M-26 -112 L-44 -66 M26 -112 L44 -66" stroke="#2b2340" stroke-width="2" opacity=".45"/><rect x="-30" y="-158" width="60" height="48" rx="14" fill="#4f7cff" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><circle cx="-30" cy="-148" r="11" fill="#6f95ff" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="-148" r="11" fill="#6f95ff" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><path d="M0 -118 C-18 -130 -14 -146 0 -138 C14 -146 18 -130 0 -118Z" fill="#ff5d8f" stroke="#2b2340" stroke-width="2.5"/></g>
@@ -230,7 +282,7 @@ input:focus-visible{outline:4px solid var(--pink)}
    <g id="fx"></g>
    <rect id="night" width="800" height="480" fill="#141a4a" opacity="0" pointer-events="none"/>
    <g id="zz" pointer-events="none"></g>
-   <g id="say" pointer-events="none"><g id="sayGirl"></g><g id="sayDog"></g><g id="sayTeach"></g></g>
+   <g id="say" pointer-events="none"><g id="sayGirl"></g><g id="sayDog"></g><g id="sayTeach"></g><g id="sayHorse"></g></g>
   </svg>
  </div>
 
@@ -242,6 +294,7 @@ input:focus-visible{outline:4px solid var(--pink)}
   <button type="button" data-r="ballet"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-6 -16 h12 l-2 12 h-8z" fill="#ffb3cc" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><ellipse cy="0" rx="18" ry="6" fill="#fff" stroke="#2b2340" stroke-width="2.5"/><ellipse cy="-3" rx="13" ry="4.5" fill="#ffb3cc" stroke="#2b2340" stroke-width="2.5"/><path d="M-4 4 v12 M4 4 v12" stroke="#2b2340" stroke-width="3" stroke-linecap="round"/></svg>Балет</button>
   <button type="button" data-r="bath"><svg viewBox="-20 -20 40 40" aria-hidden="true"><ellipse cx="3" cy="6" rx="14" ry="9" fill="#ffcc33" stroke="#2b2340" stroke-width="2.5"/><circle cx="-5" cy="-6" r="8" fill="#ffcc33" stroke="#2b2340" stroke-width="2.5"/><path d="M-13 -7 l-6 2 l6 3z" fill="#ff8f3d" stroke="#2b2340" stroke-width="1.5"/><circle cx="-6" cy="-8" r="1.8" fill="#2b2340"/></svg>Ванная</button>
   <button type="button" data-r="park"><svg viewBox="-20 -20 40 40" aria-hidden="true"><rect x="-3" y="2" width="6" height="15" fill="#a86d3c" stroke="#2b2340" stroke-width="2"/><circle cy="-6" r="13" fill="#4caf50" stroke="#2b2340" stroke-width="2.5"/><circle cx="-5" cy="-10" r="4" fill="#8ad97a"/></svg>Прогулка</button>
+  <button type="button" data-r="stable"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-10 16 Q-12 -4 0 -12 L2 -19 L7 -11 Q16 -6 16 6 Q16 11 10 10 Q6 5 2 7 Q4 12 6 16Z" fill="#d9a066" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M-10 16 Q-15 -2 -1 -13 Q-2 -6 -5 -4 Q-9 4 -5 16Z" fill="#6b3e22" stroke="#2b2340" stroke-width="2" stroke-linejoin="round"/><circle cx="5" cy="-4" r="1.8" fill="#2b2340"/></svg>Лошадка</button>
  </nav>
  </div>
 
@@ -266,19 +319,20 @@ const WALK=30000;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const clamp=v=>Math.max(0,Math.min(100,Number(v)||0));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sc=$('#scene'),teachW=$('#teachW'),gW=$('#girlW'),dW=$('#dogW'),bgG=$('#bg'),frontG=$('#front'),fxG=$('#fx'),itemsG=$('#items');
+const sc=$('#scene'),teachW=$('#teachW'),gW=$('#girlW'),dW=$('#dogW'),hW=$('#horseW'),bgG=$('#bg'),frontG=$('#front'),fxG=$('#fx'),itemsG=$('#items');
 
-const DEF={girl:{food:70,sleep:75,joy:65},dog:{food:45,joy:55,clean:60},stars:0,names:{girl:'Лиза',dog:'Кира'},room:'kitchen',sound:true,outfit:'home'};
+const DEF={girl:{food:70,sleep:75,joy:65},dog:{food:45,joy:55,clean:60},horse:{food:50,drink:45,joy:60},saddle:false,stars:0,names:{girl:'Лиза',dog:'Кира'},room:'kitchen',sound:true,outfit:'home'};
 const OUT=['home','blue','plaid','street','ballet'];
 const NEED={park:['street','Сначала надо надеть уличную одежду!'],ballet:['ballet','Сначала надо надеть балетный костюм!']};
 let S;
 function setState(raw){
  S=JSON.parse(JSON.stringify(DEF));
  if(raw&&typeof raw==='object'){
-  for(const k of ['girl','dog'])if(raw[k]&&typeof raw[k]==='object')for(const f in S[k])if(f in raw[k])S[k][f]=clamp(raw[k][f]);
+  for(const k of ['girl','dog','horse'])if(raw[k]&&typeof raw[k]==='object')for(const f in S[k])if(f in raw[k])S[k][f]=clamp(raw[k][f]);
   if(raw.names&&typeof raw.names==='object'){for(const f of ['girl','dog'])if(typeof raw.names[f]==='string'&&raw.names[f].trim())S.names[f]=raw.names[f].slice(0,14)}
   if(Number.isFinite(raw.stars))S.stars=Math.max(0,Math.floor(raw.stars));
-  if(['kitchen','room','bath','park','play','ballet','wardrobe'].includes(raw.room))S.room=raw.room;
+  if(['kitchen','room','bath','park','play','ballet','wardrobe','stable'].includes(raw.room))S.room=raw.room;
+  if(typeof raw.saddle==='boolean')S.saddle=raw.saddle;
   if(typeof raw.sound==='boolean')S.sound=raw.sound;
   if(OUT.includes(raw.outfit))S.outfit=raw.outfit;
   if(NEED[S.room]&&S.outfit!==NEED[S.room][0])S.outfit=NEED[S.room][0];
@@ -302,6 +356,9 @@ const sfx={
  squeak:()=>{tone(1500,.07,'square',.03,500);tone(1300,.09,'square',.03,600,.1)},
  whee:()=>tone(950,.8,'sine',.06,-600),
  clap:()=>{for(let i=0;i<26;i++)tone(1400+Math.random()*2600,.03,'square',.014,0,i*.05+Math.random()*.03)},
+ neigh:()=>{for(let i=0;i<8;i++)tone(780-i*40+(i%2?70:0),.09,'sawtooth',.03,0,i*.07)},
+ clop:()=>{tone(260,.04,'square',.03);tone(190,.05,'square',.03,0,.08)},
+ gulp:()=>tone(260,.14,'sine',.07,260),
  tune:(n,st=.3)=>n.forEach((f,i)=>tone(f,st*.9,'triangle',.07,0,i*st))
 };
 
@@ -337,6 +394,12 @@ const IC={
  pirou:`<circle cy="-13" r="5.5" fill="#ffdcc2" ${O}/><path d="M0 -7 V3" stroke="#2b2340" stroke-width="3"/><path d="M-5 -6 Q0 -24 5 -6" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M0 5 V18 M0 7 L7 11 L1 13" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cy="3" rx="12" ry="3.5" fill="#ffb3cc" ${O}/><path d=\"M-15 12 a15 6 0 0 0 30 0\" stroke=\"#ff5d8f\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M15 12 l-1 -6 l-5 4z\" fill=\"#ff5d8f\"/>`,
  jump:`<circle cy="-13" r="5.5" fill="#ffdcc2" ${O}/><path d="M0 -7 V3" stroke="#2b2340" stroke-width="3"/><path d="M-3 -5 L-14 -15 M3 -5 L14 -15" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M-2 5 L-17 11 M2 5 L17 11" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cy="3" rx="12" ry="3.5" fill="#ffb3cc" ${O}/>`,
  bow:`<circle cy="-13" r="5.5" fill="#ffdcc2" ${O}/><path d="M0 -7 V3" stroke="#2b2340" stroke-width="3"/><path d="M-3 -5 L-13 4 M3 -5 L13 4" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M-2 5 L2 17 M2 5 L-6 16" stroke="#2b2340" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cy="3" rx="12" ry="3.5" fill="#ffb3cc" ${O}/>`,
+ hay:`<path d="M-12 -10 l-3 -6 M-4 -10 l-1 -7 M4 -10 l2 -7 M11 -10 l4 -6" stroke="#c99a2e" stroke-width="2.5" stroke-linecap="round"/><rect x="-17" y="-11" width="34" height="24" rx="5" fill="#f2cc5a" ${O}/><path d="M-11 -7 v16 M-4 -8 v18 M4 -8 v18 M11 -7 v16" stroke="#c99a2e" stroke-width="2"/><path d="M-17 1 h34" stroke="#a8552a" stroke-width="3.5"/>`,
+ saddle:`<rect x="-10" y="-4" width="20" height="18" rx="3" fill="#ff8fb1" ${O}/><path d="M0 11 C-6 7 -5 2 0 4 C5 2 6 7 0 11Z" fill="#ff5d8f"/><path d="M-17 -4 Q-16 -15 -6 -10 Q0 -7 7 -10 Q15 -16 17 -3 Q0 2 -17 -4Z" fill="#8a5232" ${O}/>`,
+ horseshoe:`<path d="M-11 13 V0 a11 11 0 0 1 22 0 V13" stroke="#2b2340" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-11 13 V0 a11 11 0 0 1 22 0 V13" stroke="#c9d3de" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ gallop:`<path d="M-18 -8 h10 M-20 0 h12 M-18 8 h10" stroke="#2b2340" stroke-width="3" stroke-linecap="round"/><g transform="translate(6 0) scale(.75)"><path d="M-11 13 V0 a11 11 0 0 1 22 0 V13" stroke="#2b2340" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-11 13 V0 a11 11 0 0 1 22 0 V13" stroke="#ffcc33" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
+ jump:`<path d="M-14 15 V-8 M14 15 V-8" stroke="#2b2340" stroke-width="4" stroke-linecap="round"/><rect x="-18" y="-4" width="36" height="8" rx="4" fill="#ff5d8f" ${O}/><path d="M-8 -3 v6 M2 -3 v6 M12 -3 v6" stroke="#fff" stroke-width="3"/><path d="M-12 -12 q12 -14 24 0" stroke="#4f7cff" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/>`,
+ down:`<path d="M0 -14 V10 M-9 2 L0 12 L9 2" stroke="#2b2340" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
  face:`<circle r="13" fill="#ffdcc2" ${O}/><path d="M-6 3 q6 6 12 0" stroke="#2b2340" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-3" r="2" fill="#2b2340"/><circle cx="5" cy="-3" r="2" fill="#2b2340"/><path d="M12 -16 q6 7 0 12 q-6 -5 0 -12z" fill="#4fb3ff" ${O}/>`
 };
 
@@ -454,6 +517,25 @@ const ROOMS={
   <rect x="268" y="150" width="96" height="8" rx="4" fill="#9fb2c4"/><path d="M280 154 h72 v86 q-36 10 -72 0z" fill="#ff8fb1" stroke="#2b2340" stroke-width="3"/><path d="M280 220 h72" stroke="#fff" stroke-width="5"/>
   <path d="M762 400 V128 H724" stroke="#9fb2c4" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M700 124 h44 l-6 22 h-32z" fill="#9fb2c4" stroke="#2b2340" stroke-width="3"/>
   <rect x="462" y="294" width="326" height="22" rx="11" fill="#dfe8ee" stroke="#2b2340" stroke-width="3"/>`,
+ stable:()=>`<rect width="800" height="400" fill="url(#sky)"/><circle cx="420" cy="70" r="34" fill="#ffe066"/>${cloud(300,90,.7)}${cloud(560,60,.6)}${far(0)}
+  <g stroke="#2b2340" stroke-width="2.5">${[190,280,370,460,550].map(x=>`<rect x="${x}" y="318" width="12" height="82" rx="3" fill="#c98950"/>`).join('')}<rect x="176" y="330" width="460" height="11" rx="5" fill="#e0a868"/><rect x="176" y="362" width="460" height="11" rx="5" fill="#e0a868"/></g>
+  <rect y="390" width="800" height="90" fill="#79c26a"/><ellipse cx="420" cy="452" rx="330" ry="26" fill="#d9b77e"/><ellipse cx="420" cy="452" rx="290" ry="16" fill="#e8cb93"/>
+  ${[30,250,520,770].map(x=>`<path d="M${x} 480 l6 -16 l4 16 l6 -12 l4 12z" fill="#4f9e4a"/>`).join('')}${flw(165,404,'#ff8fb1')}${flw(610,400,'#fff')}
+  <path d="M-20 176 L84 92 L196 176Z" fill="#a83a36" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="-10" y="170" width="190" height="230" fill="#d9534f" stroke="#2b2340" stroke-width="3"/><rect x="-10" y="170" width="190" height="230" fill="url(#planks)"/>
+  <rect x="64" y="118" width="40" height="38" rx="4" fill="#fff4e0" stroke="#2b2340" stroke-width="3"/><path d="M84 118v38M64 137h40" stroke="#2b2340" stroke-width="2.5"/>
+  <rect x="30" y="270" width="110" height="130" fill="#fff4e0" stroke="#2b2340" stroke-width="3"/><path d="M30 270 L140 400 M140 270 L30 400 M85 270 V400" stroke="#d9534f" stroke-width="7"/><rect x="30" y="270" width="110" height="130" fill="none" stroke="#2b2340" stroke-width="3"/>
+  <rect x="52" y="222" width="70" height="8" rx="4" fill="#8a5232" stroke="#2b2340" stroke-width="2.5"/><g id="rackSad" transform="translate(87 226) scale(2)">${IC.saddle}</g>
+  <path d="M640 400 V178 M788 400 V178" stroke="#2b2340" stroke-width="14" stroke-linecap="round"/><path d="M640 400 V178 M788 400 V178" stroke="#a86d3c" stroke-width="8" stroke-linecap="round"/>
+  <rect x="646" y="182" width="154" height="218" fill="#c98950" stroke="#2b2340" stroke-width="3"/><rect x="646" y="182" width="154" height="218" fill="url(#planks)"/>
+  <path d="M612 186 L700 122 L812 150 V186Z" fill="#a83a36" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M684 226 h112 l-10 64 h-92z" fill="#8a5232" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M686 232 q8 -18 16 -4 q8 -20 18 -2 q10 -18 18 0 q10 -20 18 -2 q8 -16 18 2 l-4 30 h-80z" fill="#f2cc5a" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M700 230 l-6 -14 M724 226 l2 -16 M752 228 l8 -14 M776 232 l10 -10" stroke="#c99a2e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M690 262 h100 M698 242 v36 M722 242 v36 M746 242 v36 M770 242 v36" stroke="#2b2340" stroke-width="2.5" opacity=".7"/>
+  <rect x="652" y="368" width="10" height="76" fill="#8a5232" stroke="#2b2340" stroke-width="2.5"/><rect x="772" y="368" width="10" height="76" fill="#8a5232" stroke="#2b2340" stroke-width="2.5"/>
+  <path d="M636 336 h160 l-10 44 h-140z" fill="#8fa3b5" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><ellipse cx="716" cy="340" rx="74" ry="7" fill="#5f7385" stroke="#2b2340" stroke-width="2.5"/>
+  <ellipse id="hwat" cx="716" cy="341" rx="68" ry="5" fill="#5ec8ff" style="opacity:0;transition:opacity .3s"/>`,
  park:()=>`<rect width="800" height="480" fill="url(#sky)"/><circle cx="680" cy="80" r="58" fill="#fff3b0" opacity=".6"/><circle cx="680" cy="80" r="38" fill="#ffe066"/>
   <g id="clouds">${cloud(120,80,1)}${cloud(420,58,.8)}${cloud(590,160,.7)}</g>
   <g id="pFar">${far(0)}${far(800)}</g>
@@ -467,19 +549,20 @@ const FRONT={
  bath:`<path d="M466 304 H784 V340 Q784 402 724 402 H526 Q466 402 466 340Z" fill="#fff" stroke="#2b2340" stroke-width="3"/><rect x="458" y="296" width="334" height="16" rx="8" fill="#fff" stroke="#2b2340" stroke-width="3"/><path d="M522 400 l-8 26 h18 l4 -26z M726 400 l8 26 h-18 l-4 -26z" fill="#ffcc33" stroke="#2b2340" stroke-width="2.5"/>
   <g transform="translate(500 284) scale(1.1)"><ellipse cx="3" cy="6" rx="14" ry="9" fill="#ffcc33" ${O}/><circle cx="-5" cy="-6" r="8" fill="#ffcc33" ${O}/><path d="M-13 -7 l-6 2 l6 3z" fill="#ff8f3d" stroke="#2b2340" stroke-width="1.5"/><circle cx="-6" cy="-8" r="1.8" fill="#2b2340"/></g>`
 };
-const HOME={kitchen:{g:[250,440,1],d:[470,446,-1]},room:{g:[330,440,1],d:[480,446,-1]},bath:{g:[250,440,1],d:[390,446,-1]},park:{g:[290,440,1],d:[470,446,1]},play:{g:[240,440,1],d:[400,446,-1]},ballet:{g:[450,440,1],d:[690,446,-1]},wardrobe:{g:[340,440,1],d:[190,446,1]}};
+const HOME={kitchen:{g:[250,440,1],d:[470,446,-1]},room:{g:[330,440,1],d:[480,446,-1]},bath:{g:[250,440,1],d:[390,446,-1]},park:{g:[290,440,1],d:[470,446,1]},play:{g:[240,440,1],d:[400,446,-1]},ballet:{g:[450,440,1],d:[690,446,-1]},wardrobe:{g:[340,440,1],d:[190,446,1]},stable:{g:[200,440,1],d:[90,446,1],h:[560,446,-1]}};
 
 /* ---------- placement ---------- */
-const P={girl:{x:260,y:440,d:1},dog:{x:480,y:446,d:-1},teach:{x:200,y:440,d:1}};
-function put(who,x,y,d,instant,extra=''){const p=P[who];p.x=x;p.y=y??p.y;if(d)p.d=d;const el=who==='girl'?gW:dW;if(instant)el.style.transition='none';el.style.transform=`translate(${p.x}px,${p.y}px) ${extra} scale(${p.d},1)`;if(instant){el.getBoundingClientRect();el.style.transition=''}}
-async function go(who,x,y,d){const el=who==='girl'?gW:dW;const p=P[who];if(Math.abs(x-p.x)>4||(y!=null&&Math.abs(y-p.y)>4)){el.classList.add('walk');put(who,x,y,x>p.x?1:-1);await wait(900);el.classList.remove('walk')}if(d&&d!==P[who].d){put(who,x,y,d);await wait(350)}}
-function home(instant=true){const h=HOME[S.room];put('girl',h.g[0],h.g[1],h.g[2],instant);put('dog',h.d[0],h.d[1],h.d[2],instant)}
+const P={girl:{x:260,y:440,d:1},dog:{x:480,y:446,d:-1},teach:{x:200,y:440,d:1},horse:{x:560,y:446,d:-1}};
+const EL={girl:gW,dog:dW,horse:hW};
+function put(who,x,y,d,instant,extra=''){const p=P[who];p.x=x;p.y=y??p.y;if(d)p.d=d;const el=EL[who];if(instant)el.style.transition='none';el.style.transform=`translate(${p.x}px,${p.y}px) ${extra} scale(${p.d},1)`;if(instant){el.getBoundingClientRect();el.style.transition=''}}
+async function go(who,x,y,d){const el=EL[who];const p=P[who];if(Math.abs(x-p.x)>4||(y!=null&&Math.abs(y-p.y)>4)){el.classList.add('walk');put(who,x,y,x>p.x?1:-1);await wait(900);el.classList.remove('walk')}if(d&&d!==P[who].d){put(who,x,y,d);await wait(350)}}
+function home(instant=true){const h=HOME[S.room];put('girl',h.g[0],h.g[1],h.g[2],instant);put('dog',h.d[0],h.d[1],h.d[2],instant);if(h.h)put('horse',h.h[0],h.h[1],h.h[2],instant)}
 
 /* ---------- speech & effects ---------- */
 const sayT={};
 let measT=null;
 function textW(t){try{if(!measT){measT=document.createElementNS(NS,'text');measT.setAttribute('font-size','21');measT.setAttribute('font-weight','800');measT.setAttribute('font-family','Nunito, sans-serif');measT.setAttribute('visibility','hidden');sc.appendChild(measT)}measT.textContent=t;const l=measT.getComputedTextLength();return l>0?l:t.length*12}catch(e){return t.length*12}}
-function say(who,text,ms=2600){const g=$({girl:'#sayGirl',dog:'#sayDog',teach:'#sayTeach'}[who]);const p=P[who];const w=Math.min(780,textW(text)+44);const hx=who==='dog'?p.x+62*p.d:p.x;let top=p.y+{girl:-316,dog:-206,teach:-370}[who];const cx=Math.max(w/2+8,Math.min(792-w/2,hx));top=Math.max(8,top);const tx=Math.max(cx-w/2+24,Math.min(cx+w/2-24,hx));
+function say(who,text,ms=2600){const g=$({girl:'#sayGirl',dog:'#sayDog',teach:'#sayTeach',horse:'#sayHorse'}[who]);const p=P[who];const w=Math.min(780,textW(text)+44);const hx=who==='dog'?p.x+62*p.d:who==='horse'?p.x+150*p.d:p.x;let top=p.y+{girl:-316,dog:-206,teach:-370,horse:-350}[who];const cx=Math.max(w/2+8,Math.min(792-w/2,hx));top=Math.max(8,top);const tx=Math.max(cx-w/2+24,Math.min(cx+w/2-24,hx));
  g.innerHTML=`<rect x="${cx-w/2}" y="${top}" width="${w}" height="48" rx="22" fill="#fff" stroke="#2b2340" stroke-width="3"/><path d="M${tx-10} ${top+45} l8 18 l12 -18" fill="#fff" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><rect x="${tx-12}" y="${top+38}" width="26" height="8" fill="#fff"/><text x="${cx}" y="${top+31}" text-anchor="middle" font-size="21" font-weight="800" fill="#2b2340" font-family="Nunito, sans-serif">${esc(text)}</text>`;
  clearTimeout(sayT[who]);sayT[who]=setTimeout(()=>g.innerHTML='',ms)}
 function fxEl(html,x,y,parent=fxG){const g=document.createElementNS(NS,'g');g.innerHTML=html;g.style.transform=`translate(${x}px,${y}px)`;parent.appendChild(g);return g}
@@ -500,7 +583,7 @@ function setMouth(m){gm.setAttribute('d',MOUTH[m][0]);gm.setAttribute('fill',MOU
 async function chew(ms){chewing=true;const end=Date.now()+ms;let o=true;while(Date.now()<end){setMouth(o?'open':'shut');if(o)sfx.eat();o=!o;await wait(170)}chewing=false;mood()}
 
 /* ---------- state view ---------- */
-function renderStats(){for(const w of ['girl','dog'])for(const k in S[w]){const el=$(`#${w}-${k}`);if(!el)continue;el.style.width=S[w][k]+'%';el.parentElement.classList.toggle('low',S[w][k]<25)}}
+function renderStats(){for(const w of ['girl','dog','horse'])for(const k in S[w]){const el=$(`#${w}-${k}`);if(!el)continue;el.style.width=S[w][k]+'%';el.parentElement.classList.toggle('low',S[w][k]<25)}}
 function renderNames(){$('#title').textContent=`${S.names.girl} и ${S.names.dog}`;$('#nGirl').textContent=S.names.girl;$('#nDog').textContent=S.names.dog;sc.setAttribute('aria-label',`Дом: ${S.names.girl} и ${S.names.dog}`)}
 function mood(){const g=S.girl,d=S.dog;const gl=Math.min(g.food,g.sleep,g.joy),dl=Math.min(d.food,d.joy,d.clean);
  if(!chewing&&mode!=='sleep')setMouth(gl<30?'sad':'happy');if(mode==='sleep')setMouth('shut');
@@ -512,8 +595,8 @@ function drawLeash(){const l=$('#leash');if(!leash){l.setAttribute('d','');retur
 
 function setRoom(r){S.room=r;mode='';leash=false;foam=0;sc.classList.remove('rub');
  bgG.innerHTML=ROOMS[r]();frontG.innerHTML=FRONT[r]||'';fxG.innerHTML='';itemsG.innerHTML='';$('#zz').innerHTML='';$('#night').setAttribute('opacity','0');
- for(const el of [gW,dW])el.classList.remove('sleep','walk','eat','carry','shake');teachW.setAttribute('display',r==='ballet'?'inline':'none');if(r==='ballet')setTimeout(()=>{if(S.room==='ballet')say('teach',`Здравствуй, ${S.names.girl}! Начнём урок!`)},400);
- home(true);drawLeash();gW.dataset.o=S.outfit;if(r==='wardrobe')markHang();
+ for(const el of [gW,dW,hW])el.classList.remove('sleep','walk','eat','carry','shake','ride','gallop','munch');hHead.style.transform='';hW.setAttribute('display',r==='stable'?'inline':'none');hW.classList.toggle('saddled',S.saddle);teachW.setAttribute('display',r==='ballet'?'inline':'none');if(r==='ballet')setTimeout(()=>{if(S.room==='ballet')say('teach',`Здравствуй, ${S.names.girl}! Начнём урок!`)},400);
+ home(true);drawLeash();gW.dataset.o=S.outfit;if(r==='wardrobe')markHang();if(r==='stable'){rack();setTimeout(()=>{if(S.room==='stable'&&!mode){sfx.neigh();say('horse','И-го-го! Привет!')}},700)}
  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',String(b.dataset.r===r));
  mood();panel();save()}
 
@@ -566,7 +649,7 @@ async function washFace(){await go('girl',153,440,1);sfx.splash();for(let i=0;i<
  add('girl','joy',8);add('girl','sleep',6);reward(1,P.girl.x,P.girl.y-260);say('girl','Ух, как свежо!');await wait(700);await go('girl',HOME.bath.g[0],440,1)}
 async function putLeash(){leash=true;drawLeash();sfx.woof();hearts(...dogHead());say('dog','Гав-гав! Гулять!')}
 
-async function hop(who,x,y,ms,ease='ease-in-out',d){const el=who==='girl'?gW:dW;el.style.transition=`transform ${ms}ms ${ease}`;put(who,x,y,d);await wait(ms);el.style.transition=''}
+async function hop(who,x,y,ms,ease='ease-in-out',d){const el=EL[who];el.style.transition=`transform ${ms}ms ${ease}`;put(who,x,y,d);await wait(ms);el.style.transition=''}
 async function slideDown(){say('girl','Ура, горка!');await go('girl',69,440,1);gW.classList.add('walk');await hop('girl',100,208,900);gW.classList.remove('walk');await hop('girl',165,208,300);sfx.whee();await hop('girl',305,402,800,'ease-in');await hop('girl',335,440,300,'ease-out');hearts(335,200);add('girl','joy',15);
  say('dog','Гав! И я!');sfx.woof();await go('girl',230,440,1);await go('dog',69,446,1);dW.classList.add('walk');await hop('dog',96,210,900);dW.classList.remove('walk');await hop('dog',170,210,300);sfx.whee();await hop('dog',312,404,800,'ease-in');await hop("dog",400,446,300,"ease-out");put("dog",400,446,-1);
  add('dog','joy',12);hearts(...dogHead());reward(2,...dogHead());say('girl','Ещё разок!');await go('girl',HOME.play.g[0],440,1)}
@@ -624,6 +707,52 @@ async function wear(o){if(!OUT.includes(o))return;if(S.outfit===o){say('girl','�
  else if(o==='ballet')setTimeout(()=>say('dog','Гав! Красиво!'),900)}
 bgG.addEventListener('click',e=>{const h=e.target.closest('.hang');if(!h||busy||mode)return;audio();run(()=>wear(h.dataset.o))});
 
+/* ---------- stable ---------- */
+const hHead=hW.querySelector('.hhead');
+const horseHead=()=>[P.horse.x+150*P.horse.d,P.horse.y-262];
+const FENCE=`<g transform="translate(-20 0)"><g stroke="#2b2340" stroke-width="3"><rect x="418" y="376" width="12" height="72" rx="4" fill="#fff"/><rect x="490" y="376" width="12" height="72" rx="4" fill="#fff"/><rect x="406" y="396" width="108" height="13" rx="6" fill="#ff5d8f"/></g><path d="M424 397 v11 M446 397 v11 M468 397 v11 M490 397 v11" stroke="#fff" stroke-width="7"/></g>`;
+function rack(){const r=$('#rackSad');if(r)r.style.display=S.saddle?'none':''}
+function horseOk(){if(S.horse.food<15){say('horse','Я голодная... Дай мне сена!');sfx.neigh();return false}if(S.horse.drink<15){say('horse','Я хочу пить... Дай водички!');sfx.neigh();return false}return true}
+async function feedHay(){if(S.horse.food>94){say('horse','Спасибо, я уже сытая!');sfx.neigh();return}
+ say('girl','Кушай сено, лошадка!');await go('horse',545,446,1);hHead.style.transform='rotate(22deg)';await wait(550);hW.classList.add('munch');
+ for(let i=0;i<7;i++){sfx.eat();const x=732+Math.random()*16;const st=fxEl(`<path d="M-7 -2 L7 2" stroke="#e0b23a" stroke-width="3.5" stroke-linecap="round"/>`,x,272);moveEl(st,[[x,272],[x-20+Math.random()*30,440]],700,'ease-in').then(()=>st.remove());await wait(320)}
+ hW.classList.remove('munch');hHead.style.transform='';await wait(500);
+ add('horse','food',35);add('horse','joy',5);hearts(...horseHead());reward(1,...horseHead());sfx.neigh();say('horse','Хрум-хрум! Вкусное сено!');await wait(700);await go('horse',HOME.stable.h[0],446,-1)}
+async function waterHorse(){if(S.horse.drink>94){say('horse','Спасибо, я не хочу пить!');sfx.neigh();return}
+ const w=$('#hwat');w.style.opacity=1;sfx.splash();say('girl','Вот водичка, лошадка!');await go('horse',545,446,1);hHead.style.transform='rotate(60deg)';await wait(650);
+ for(let i=0;i<5;i++){sfx.gulp();await wait(330)}hHead.style.transform='';await wait(500);w.style.opacity=0;
+ add('horse','drink',40);add('horse','joy',4);hearts(...horseHead());reward(1,...horseHead());say('horse','Буль-буль! Спасибо!');await wait(700);await go('horse',HOME.stable.h[0],446,-1)}
+async function petHorse(){hearts(...horseHead(),4);sfx.neigh();add('horse','joy',7);say('horse',S.horse.joy>80?'И-го-го! Я тебя люблю!':'Фрр-фрр!');await wait(600)}
+async function toggleSaddle(){const h=P.horse;await go('girl',470,440,1);
+ if(!S.saddle){await fly('saddle',[87,226],[h.x-3*h.d,h.y-205],750,70,2.2);S.saddle=true;hW.classList.add('saddled');rack();sfx.tune([523,659,784],.1);add('horse','joy',4);reward(1,...horseHead());say('horse','И-го-го! Красивое седло!');sfx.neigh()}
+ else{hW.classList.remove('saddled');S.saddle=false;await fly('saddle',[h.x-3*h.d,h.y-205],[87,226],750,70,2.2);rack();say('girl','Седло на место!')}
+ await wait(500);await go('girl',HOME.stable.g[0],440,1)}
+function seat(){put('girl',P.horse.x-4*P.horse.d,P.horse.y-143,P.horse.d,false,'scale(.8)')}
+async function both(x,y,ms,ease='linear',d){for(const el of [hW,gW])el.style.transition=`transform ${ms}ms ${ease}`;put('horse',x,y,d);seat();await wait(ms);hW.style.transition=gW.style.transition=''}
+function clops(ms,step){sfx.clop();const id=setInterval(()=>sfx.clop(),step);setTimeout(()=>clearInterval(id),ms-60)}
+function moving(on,fast){hW.classList.toggle('walk',on);hW.classList.toggle('gallop',on&&fast);gW.classList.toggle('walk',on)}
+async function rideTo(x,ms,fast){const d=x>P.horse.x?1:-1;if(d!==P.horse.d)await both(P.horse.x,446,250,'ease-in-out',d);
+ moving(true,fast);clops(ms,fast?170:340);await both(x,446,ms,'ease-in-out');moving(false)}
+const other=()=>P.horse.x>440?300:580;
+async function startRide(){if(!S.saddle){say('girl','Сначала надо надеть седло!');return}if(!horseOk())return;
+ mode='ride';say('girl','Ура, кататься!');await Promise.all([go('dog',60,470,1),go('girl',P.horse.x+30,440,-1)]);
+ gW.style.transition='transform 450ms ease-out';gW.classList.add('ride');seat();await wait(450);gW.style.transition='';
+ sfx.neigh();say('horse','И-го-го! Держись крепче!');frontG.innerHTML=FENCE;await wait(600);await rideTo(580,700);
+ add('girl','joy',5);reward(1,P.girl.x,P.girl.y-260)}
+function afterRide(hj,gj,cost,stars,text){add('horse','joy',hj);add('girl','joy',gj);add('horse','food',-cost);add('horse','drink',-cost);reward(stars,P.girl.x,P.girl.y-250);say('girl',text);
+ if(Math.random()<.5)setTimeout(()=>{sfx.woof();say('dog','Гав-гав! Ура!')},700)}
+async function rideWalk(){if(!horseOk())return;await rideTo(other(),2400);afterRide(4,8,2,1,['Но, лошадка!','Как высоко!','Цок-цок-цок!'][Math.floor(Math.random()*3)])}
+async function rideGallop(){if(!horseOk())return;sfx.neigh();say('girl','Галопом, вперёд!',1500);await rideTo(other(),1100,true);sfx.neigh();afterRide(8,12,4,1,'Ура, как быстро!')}
+async function rideJump(){if(!horseOk())return;const to=other(),d=to>P.horse.x?1:-1;if(d!==P.horse.d)await both(P.horse.x,446,250,'ease-in-out',d);
+ say('girl','Прыгаем!',1400);moving(true,true);clops(560,170);await both(440-130*d,446,560,'ease-in');moving(false);sfx.whee();
+ await both(440,350,380,'ease-out');await both(440+130*d,446,380,'ease-in');sfx.clop();burstDust(440+130*d);
+ moving(true);clops(600,340);await both(to,446,600,'ease-out');moving(false);sfx.clap();hearts(P.girl.x,P.girl.y-260,4);afterRide(10,15,5,2,'Получилось! Мы прыгнули!')}
+function burstDust(x){for(let i=0;i<6;i++){const sx=x+(Math.random()-.5)*80;const p=fxEl(`<circle r="${6+Math.random()*6}" fill="#e8cb93" stroke="#c9a877" stroke-width="2"/>`,sx,446);p.animate([{transform:`translate(${sx}px,446px) scale(.5)`,opacity:1},{transform:`translate(${sx+(Math.random()-.5)*60}px,420px) scale(1.4)`,opacity:0}],{duration:600}).onfinish=()=>p.remove()}}
+async function dismount(){const h=P.horse,tx=h.x>440?h.x-150:h.x+150;gW.style.transition='transform 450ms ease-in';gW.classList.remove('ride');put('girl',tx,440,tx>h.x?1:-1);await wait(450);gW.style.transition='';
+ frontG.innerHTML='';hearts(...horseHead(),3);sfx.neigh();say('horse','И-го-го! Приходи ещё!');say('girl','Спасибо, лошадка!');await wait(900);
+ await Promise.all([go('horse',HOME.stable.h[0],446,-1),go('girl',HOME.stable.g[0],440,1),go('dog',HOME.stable.d[0],446,1)]);mode=''}
+hW.addEventListener('click',()=>{if(busy||mode||S.room!=='stable')return;audio();run(petHorse)});
+
 /* ---------- walk ---------- */
 let wRaf=0,wLast=0,wTime=0,wOff=0,spawnT=0,items=[],nid=0;
 function startWalk(){if(!leash)return;mode='walk';wTime=0;wOff=0;spawnT=500;items=[];itemsG.innerHTML='';gW.classList.add('walk');dW.classList.add('walk');say('girl','Пойдём гулять!');wLast=performance.now();cancelAnimationFrame(wRaf);wRaf=requestAnimationFrame(wStep)}
@@ -655,6 +784,8 @@ function panel(){const r=S.room;let h='';
   const tip=dance.ph==='show'?'Смотри, что показывает учительница!':dance.ph==='input'?'Нажимай движения в том же порядке!':'Ура! Танец выучен!';
   h=`<p>${tip}</p><div class="seq">${cells}</div>${dance.ph==='done'?`<div class="btns">${B('dnext','star','Новый танец','go')}${B('dstop','home','Закончить')}</div>`:`<div class="btns">${MK.map(k=>B('d-'+k,k,MOVES[k].n)).join('')}</div><div class="btns">${B('dstop','home','Закончить урок')}</div>`}`}
  else if(mode==='walk')h=`<p>Нажимай на косточки, цветы, бабочек и звёзды!</p><div class="prog"><i id="wp"></i></div><div class="btns">${B('home','home','Домой')}</div>`;
+ else if(mode==='ride')h=`<p>${esc(S.names.girl)} катается на лошадке!</p><div class="btns">${B('rwalk','horseshoe','Шагом')}${B('rgallop','gallop','Галоп')}${B('rjump','jump','Прыжок')}</div><div class="btns">${B('rdown','down','Слезть')}</div>`;
+ else if(r==='stable')h=`<div><h3>Кормим лошадку</h3><div class="btns">${B('hay','hay','Сено')}${B('hwater','water','Водичка')}${B('hpet','heart','Погладить')}</div></div><div><h3>Катаемся</h3><div class="btns">${B('saddle','saddle',S.saddle?'Снять седло':'Надеть седло')}${S.saddle?B('ride','horseshoe','Покататься','go'):''}</div></div>${S.saddle?'':'<p>Чтобы покататься, надень на лошадку седло.</p>'}`;
  else if(r==='kitchen')h=`<div><h3>Кормим девочку</h3><div class="btns">${B('porridge','porridge','Каша')}${B('apple','apple','Яблоко')}${B('pancakes','pancakes','Блинчики')}${B('soup','soup','Суп')}</div></div><div><h3>Кормим собаку</h3><div class="btns">${B('kibble','kibble','Корм')}${B('bone','bone','Косточка')}${B('water','water','Водичка')}</div></div>`;
  else if(r==='room')h=`<div><h3>Играем и отдыхаем</h3><div class="btns">${B('ball','ball','Кинуть мячик')}${B('book','book','Почитать')}${B('pet','heart','Погладить')}${B('sleep','moon','Спать')}</div></div>`;
  else if(r==='wardrobe')h=`<div><h3>Что надеть?</h3><div class="btns">${OUT.map(o=>`<button type="button" data-a="w-${o}" aria-pressed="${S.outfit===o}">${icon('o-'+o)}<span>${ONAME[o]}</span></button>`).join('')}</div></div><p>Для прогулки нужна уличная одежда, для балета нужен балетный костюм.</p>`;
@@ -665,7 +796,7 @@ function panel(){const r=S.room;let h='';
  const a=$('#acts');a.innerHTML=h;a.classList.toggle('busy',busy&&!(mode==='dance'&&dance.ph==='input'));
  for(const b of document.querySelectorAll('.tabs button'))b.disabled=busy||!!mode}
 const ACT={porridge:()=>eat('porridge',30,6,'Вкусная каша!'),apple:()=>eat('apple',15,4,'Хрум-хрум!'),pancakes:()=>eat('pancakes',25,12,'Ура, блинчики!'),soup:()=>eat('soup',35,3,'Горячий суп!'),
- kibble:feedDog,bone:giveBone,water:giveWater,ball:throwBall,book:readBook,pet:petDog,sleep:goSleep,wake:wakeUp,wash:startBath,rinse:rinse,brush:brushDog,face:washFace,leash:putLeash,slide:slideDown,dance:startDance,dnext:startDance,dstop:stopDance,pit:ballPit,dball:dogBall,rest:dogRest,walk:startWalk,home:endWalk};
+ kibble:feedDog,bone:giveBone,water:giveWater,ball:throwBall,book:readBook,pet:petDog,sleep:goSleep,wake:wakeUp,wash:startBath,rinse:rinse,brush:brushDog,face:washFace,leash:putLeash,slide:slideDown,dance:startDance,dnext:startDance,dstop:stopDance,pit:ballPit,dball:dogBall,rest:dogRest,walk:startWalk,home:endWalk,hay:feedHay,hwater:waterHorse,hpet:petHorse,saddle:toggleSaddle,ride:startRide,rwalk:rideWalk,rgallop:rideGallop,rjump:rideJump,rdown:dismount};
 async function run(fn){if(!fn||busy)return;busy=true;panel();try{await fn()}catch(err){console.error(err)}busy=false;mood();panel();save()}
 $('#acts').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;audio();const a=b.dataset.a;
  if(a.startsWith('w-'))return run(()=>wear(a.slice(2)));
@@ -678,7 +809,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 dW.addEventListener('click',()=>{if(busy||(mode&&mode!=='walk'))return;audio();run(petDog)});
 gW.addEventListener('click',()=>{if(busy||mode==='sleep')return;audio();girlTalk()});
 sc.addEventListener('pointermove',onRub);sc.addEventListener('pointerdown',onRub);
-function girlTalk(){const g=S.girl,d=S.dog;let t='Как хорошо дома!';if(g.food<40)t='Я хочу кушать!';else if(g.sleep<40)t='Я хочу спать...';else if(g.joy<40)t='Давай поиграем!';else if(d.food<40)t='Надо покормить собаку!';else if(d.clean<40)t='Собаку пора помыть!';else if(d.joy<40)t='Собака хочет гулять!';say('girl',t)}
+function girlTalk(){const g=S.girl,d=S.dog,hr=S.horse;let t='Как хорошо дома!';if(S.room==='stable'&&!mode){if(hr.food<40){say('girl','Лошадка хочет сена!');return}if(hr.drink<40){say('girl','Лошадка хочет пить!');return}if(!S.saddle){say('girl','Давай наденем седло и покатаемся!');return}}if(g.food<40)t='Я хочу кушать!';else if(g.sleep<40)t='Я хочу спать...';else if(g.joy<40)t='Давай поиграем!';else if(d.food<40)t='Надо покормить собаку!';else if(d.clean<40)t='Собаку пора помыть!';else if(d.joy<40)t='Собака хочет гулять!';say('girl',t)}
 
 /* ---------- names & sound ---------- */
 const ov=$('#names');
@@ -694,9 +825,10 @@ let nag=0,tk=0;
 function tick(){if(document.hidden)return;const g=S.girl,d=S.dog;
  if(mode==='sleep'){g.sleep=clamp(g.sleep+5);g.food=clamp(g.food-.1);d.joy=clamp(d.joy+.3);if(g.sleep>=100)wakeUp()}
  else{g.food=clamp(g.food-.08);g.sleep=clamp(g.sleep-.07);d.food=clamp(d.food-.1);d.clean=clamp(d.clean-.05);if(mode!=="walk"){g.joy=clamp(g.joy-.1);d.joy=clamp(d.joy-.12)}}
+ const h=S.horse;h.food=clamp(h.food-.06);h.drink=clamp(h.drink-.08);h.joy=clamp(h.joy-.06);
  renderStats();mood();if(++tk%3===0)save();
- if(!busy&&!mode&&++nag>=15){nag=0;const ms=[];if(g.food<30)ms.push(['girl','Я проголодалась...']);if(g.sleep<30)ms.push(['girl','Хочу спать... Ааах!']);if(g.joy<30)ms.push(['girl','Мне скучно...']);if(d.food<30)ms.push(['dog','Гав! Миска пустая!']);if(d.joy<30)ms.push(['dog','Гав-гав! Пойдём гулять!']);if(d.clean<30)ms.push(['dog','Гав... пора купаться!']);
-  if(ms.length){const m=ms[Math.floor(Math.random()*ms.length)];say(m[0],m[1]);if(m[0]==='dog')sfx.woof()}}}
+ if(!busy&&!mode&&++nag>=15){nag=0;const ms=[];if(g.food<30)ms.push(['girl','Я проголодалась...']);if(g.sleep<30)ms.push(['girl','Хочу спать... Ааах!']);if(g.joy<30)ms.push(['girl','Мне скучно...']);if(d.food<30)ms.push(['dog','Гав! Миска пустая!']);if(d.joy<30)ms.push(['dog','Гав-гав! Пойдём гулять!']);if(d.clean<30)ms.push(['dog','Гав... пора купаться!']);if(S.room==='stable'){if(h.food<30)ms.push(['horse','И-го-го! Хочу сена!']);if(h.drink<30)ms.push(['horse','Фрр... хочу пить!'])}
+  if(ms.length){const m=ms[Math.floor(Math.random()*ms.length)];say(m[0],m[1]);if(m[0]==='dog')sfx.woof();if(m[0]==='horse')sfx.neigh()}}}
 
 function start(seed){setState(seed&&seed.girl?seed:readLS());renderNames();renderStats();renderSnd();$('#starN').textContent=S.stars;setRoom(S.room);
  setTimeout(()=>say('girl',`Привет! Я ${S.names.girl}!`),500);setTimeout(()=>say('dog','Гав! А я '+S.names.dog+'!'),1500);setInterval(tick,1000)}
