@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Лиза и Кира</title>
-<meta name="claude:search" content="Детская игра про заботу: девочка Лиза и её собака-долматинец Кира живут в уютном доме. Игрок кормит их на кухне, играет с мячиком и укладывает спать в комнате, катается с горки и прыгает в бассейн с шариками в игровой, переодевается в гардеробной (на прогулку только в уличном, на балет только в балетном), танцует в балетной школе на матах у зеркал и станка, повторяя движения за учительницей, моет собаку в ванной, гуляет с ней в парке, собирая звёздочки, а на конюшне кормит лошадку сеном, поит водой, надевает седло и катается на ней шагом, галопом и с прыжками через барьер. Яркие нарисованные комнаты, милые персонажи с обводкой и крупные кнопки. Похоже на тамагочи или игру про питомца.">
+<meta name="claude:search" content="Детская игра про заботу: девочка Лиза и её собака-долматинец Кира живут в уютном доме. Игрок кормит их на кухне, играет с мячиком и укладывает спать в комнате, катается с горки и прыгает в бассейн с шариками в игровой, переодевается в гардеробной (на прогулку только в уличном, на балет только в балетном), танцует в балетной школе на матах у зеркал и станка, повторяя движения за учительницей, моет собаку в ванной, гуляет с ней в парке, собирая звёздочки, а на конюшне кормит лошадку сеном, поит водой, надевает седло и катается на ней шагом, галопом и с прыжками через барьер. Есть мини-игра «Бег с препятствиями»: лошадка скачет по дорожке, и нужно вовремя перепрыгивать барьеры, тюки сена, брёвна и кусты. Яркие нарисованные комнаты, милые персонажи с обводкой и крупные кнопки. Похоже на тамагочи или игру про питомца.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -93,7 +93,8 @@ input:focus-visible{outline:4px solid var(--pink)}
 @keyframes munch{to{transform:translateY(4px) rotate(4deg)}}
 .htail{transform-box:fill-box;transform-origin:90% 0;animation:swish 1.8s ease-in-out infinite alternate}
 @keyframes swish{from{transform:rotate(-6deg)}to{transform:rotate(9deg)}}
-.gallop .lg1,.gallop .lg2,.gallop .gb{animation-duration:.18s!important}
+.gallop .lg1,.gallop .lg2,.gallop .gb,.gallop .dl1,.gallop .dl2,.gallop .db{animation-duration:.18s!important}
+button.big{min-height:70px;font-size:22px;padding:8px 28px}button.big svg{width:44px;height:44px}
 .rleg{display:none}#girlW.ride .lg,#girlW.ride>ellipse{display:none}#girlW.ride .rleg{display:inline}
 .lg,.dl{transform-box:fill-box;transform-origin:50% 0}
 .walk .lg1,.walk .dl1{animation:step .36s ease-in-out infinite alternate}
@@ -727,7 +728,7 @@ async function toggleSaddle(){const h=P.horse;await go('girl',470,440,1);
  if(!S.saddle){await fly('saddle',[87,226],[h.x-3*h.d,h.y-205],750,70,2.2);S.saddle=true;hW.classList.add('saddled');rack();sfx.tune([523,659,784],.1);add('horse','joy',4);reward(1,...horseHead());say('horse','И-го-го! Красивое седло!');sfx.neigh()}
  else{hW.classList.remove('saddled');S.saddle=false;await fly('saddle',[h.x-3*h.d,h.y-205],[87,226],750,70,2.2);rack();say('girl','Седло на место!')}
  await wait(500);await go('girl',HOME.stable.g[0],440,1)}
-function seat(){put('girl',P.horse.x-4*P.horse.d,P.horse.y-143,P.horse.d,false,'scale(.8)')}
+function seat(instant){put('girl',P.horse.x-4*P.horse.d,P.horse.y-143,P.horse.d,instant,'scale(.8)')}
 async function both(x,y,ms,ease='linear',d){for(const el of [hW,gW])el.style.transition=`transform ${ms}ms ${ease}`;put('horse',x,y,d);seat();await wait(ms);hW.style.transition=gW.style.transition=''}
 function clops(ms,step){sfx.clop();const id=setInterval(()=>sfx.clop(),step);setTimeout(()=>clearInterval(id),ms-60)}
 function moving(on,fast){hW.classList.toggle('walk',on);hW.classList.toggle('gallop',on&&fast);gW.classList.toggle('walk',on)}
@@ -752,6 +753,57 @@ async function dismount(){const h=P.horse,tx=h.x>440?h.x-150:h.x+150;gW.style.tr
  frontG.innerHTML='';hearts(...horseHead(),3);sfx.neigh();say('horse','И-го-го! Приходи ещё!');say('girl','Спасибо, лошадка!');await wait(900);
  await Promise.all([go('horse',HOME.stable.h[0],446,-1),go('girl',HOME.stable.g[0],440,1),go('dog',HOME.stable.d[0],446,1)]);mode=''}
 hW.addEventListener('click',()=>{if(busy||mode||S.room!=='stable')return;audio();run(petHorse)});
+
+/* ---------- race: бег с препятствиями ---------- */
+const RN=10,OK3='stroke="#2b2340" stroke-width="3" stroke-linejoin="round"';
+const OBS={
+ bar:{h:58,svg:`<rect x="-34" y="-62" width="10" height="62" rx="3" fill="#fff" ${OK3}/><rect x="24" y="-62" width="10" height="62" rx="3" fill="#fff" ${OK3}/><rect x="-42" y="-56" width="84" height="12" rx="6" fill="#ff5d8f" ${OK3}/><path d="M-24 -55 v10 M-4 -55 v10 M16 -55 v10" stroke="#fff" stroke-width="7"/>`},
+ hay:{h:50,svg:`<rect x="-36" y="-50" width="72" height="50" rx="8" fill="#f2cc5a" ${OK3}/><path d="M-24 -44 v38 M-8 -46 v42 M8 -46 v42 M24 -44 v38" stroke="#c99a2e" stroke-width="2.5"/><path d="M-36 -25 h72" stroke="#a8552a" stroke-width="4"/><path d="M-26 -50 l-4 -8 M0 -50 l1 -9 M22 -50 l5 -8" stroke="#c99a2e" stroke-width="2.5" stroke-linecap="round"/>`},
+ log:{h:38,svg:`<rect x="-42" y="-38" width="84" height="38" rx="19" fill="#a86d3c" ${OK3}/><ellipse cx="32" cy="-19" rx="12" ry="18" fill="#e0b07a" ${OK3}/><ellipse cx="32" cy="-19" rx="5" ry="9" fill="none" stroke="#a86d3c" stroke-width="2.5"/><path d="M-30 -27 h36 M-24 -12 h30" stroke="#7a4a2a" stroke-width="2.5" stroke-linecap="round"/>`},
+ bush:{h:52,svg:`<path d="M-38 0 Q-48 -30 -22 -38 Q-16 -58 4 -52 Q22 -62 32 -40 Q52 -30 38 0Z" fill="#4caf50" ${OK3}/><circle cx="-14" cy="-26" r="4.5" fill="#ff5d8f"/><circle cx="12" cy="-38" r="4.5" fill="#ff5d8f"/><circle cx="22" cy="-16" r="4.5" fill="#ffcc33"/><circle cx="-24" cy="-10" r="4" fill="#ffcc33"/>`}
+};
+const rmid=o=>tree(o+110,384,.75)+tree(o+470,386,.6)+tree(o+700,384,.85)+[0,100,200,300,400,500,600,700].map(x=>`<rect x="${o+x+40}" y="352" width="9" height="38" fill="#fff" stroke="#2b2340" stroke-width="2.5"/>`).join('')+`<rect x="${o}" y="360" width="800" height="9" fill="#fff"/><path d="M${o} 360H${o+800}M${o} 369H${o+800}" stroke="#2b2340" stroke-width="2.5"/>`;
+const rnear=o=>[60,210,380,520,690].map((x,i)=>flw(o+x,398,['#ff8fb1','#fff','#ffcc33','#7b61ff','#ff6b6b'][i])).join('')+[30,170,330,470,610,760].map(x=>`<path d="M${o+x} 480 l6 -16 l4 16 l6 -12 l4 12z" fill="#4f9e4a"/>`).join('')+[120,300,580].map(x=>`<ellipse cx="${o+x}" cy="${x%3?452:430}" rx="12" ry="4" fill="#c9a877"/>`).join('');
+const raceBg=()=>`<rect width="800" height="480" fill="url(#sky)"/><circle cx="660" cy="80" r="36" fill="#ffe066"/><g id="clouds">${cloud(140,80,.9)}${cloud(470,60,.7)}</g>
+ <g id="rFar">${far(0)}${far(800)}</g><g id="rMid">${rmid(0)}${rmid(800)}</g>
+ <rect y="388" width="800" height="92" fill="#79c26a"/><rect y="414" width="800" height="50" fill="#e0c088"/><path d="M0 414H800M0 464H800" stroke="#c9a877" stroke-width="3"/>
+ <g id="rNear">${rnear(0)}${rnear(800)}</g><g id="obs"></g>`;
+let race=null,rRaf=0;
+const hB=hW.querySelector('.gb');
+function flash(){const f=fxEl('<rect x="-10" y="-10" width="820" height="500" fill="#fff"/>',0,0);f.animate([{opacity:1},{opacity:0}],{duration:550}).onfinish=()=>f.remove()}
+async function goRace(){if(mode!=='ride'){if(!S.saddle){say('girl','Сначала надо надеть седло!');return}await startRide();if(mode!=='ride')return}if(!horseOk())return;startRace()}
+function startRace(){mode='race';race={off:0,spawn:2400,made:0,passed:0,clean:0,obs:[],jh:0,vy:0,slow:0,endT:1.4,last:performance.now()};
+ flash();sfx.whee();bgG.innerHTML=raceBg();frontG.innerHTML='';$('#sayHorse').innerHTML='';
+ for(const el of [hW,gW,dW])el.style.transition='none';put('horse',230,446,1);seat();put('dog',70,470,1);
+ hW.classList.add('walk','gallop');gW.classList.add('walk');dW.classList.add('walk','gallop');
+ sfx.neigh();say('girl','Вперёд, лошадка!');cancelAnimationFrame(rRaf);rRaf=requestAnimationFrame(raceStep);panel()}
+function spawnObs(){const ks=Object.keys(OBS),k=ks[Math.floor(Math.random()*ks.length)];const g=document.createElementNS(NS,'g');g.innerHTML=`<g>${OBS[k].svg}</g>`;g.setAttribute('transform','translate(860 446)');$('#obs').appendChild(g);race.obs.push({x:860,h:OBS[k].h,el:g,done:false});race.made++}
+function raceJump(){const R=race;if(mode!=='race'||!R||R.jh>0||R.vy>0)return;audio();R.vy=560;R.jh=.01;hW.classList.remove('gallop');tone(420,.25,'triangle',.05,420)}
+function stumble(o){const R=race;R.slow=.8;tone(200,.35,'sawtooth',.04,-70);const g=o.el.firstChild;g.style.transformBox='fill-box';g.style.transformOrigin='20% 100%';g.animate([{transform:'rotate(0)'},{transform:'rotate(-75deg)'}],{duration:400,fill:'forwards',easing:'ease-in'});
+ an(hB,[{transform:'none'},{transform:'rotate(7deg) translateY(6px)'},{transform:'none'}],550);say('horse','Ой! Споткнулась!',1300);setTimeout(()=>{if(mode==='race')say('girl','Ничего страшного!',1400)},600)}
+function raceStep(t){const R=race;if(mode!=='race'||!R)return;const dt=Math.min(50,t-R.last)/1000;R.last=t;
+ const sp=(250+R.passed*10)*(R.slow>0?.35:1);if(R.slow>0)R.slow-=dt;R.off+=sp*dt;
+ const f=$('#rFar'),m=$('#rMid'),n=$('#rNear');if(f)f.style.transform=`translateX(${-(R.off*.2%800)}px)`;if(m)m.style.transform=`translateX(${-(R.off*.5%800)}px)`;if(n)n.style.transform=`translateX(${-(R.off%800)}px)`;
+ if(R.made<RN){R.spawn-=dt*1000;if(R.spawn<=0){spawnObs();R.spawn=1500+Math.random()*1100}}
+ if(R.jh>0){R.vy-=1300*dt;R.jh=Math.max(0,R.jh+R.vy*dt);if(R.jh===0){R.vy=0;sfx.clop();hW.classList.add('gallop')}}
+ put('horse',230,446-R.jh,1);seat();
+ for(const o of R.obs){o.x-=sp*dt;o.el.setAttribute('transform',`translate(${o.x} 446)`);
+  if(!o.done&&o.x<=236){o.done=true;R.passed++;if(R.jh<o.h*.75)stumble(o);else{R.clean++;reward(1,250,120);if(R.clean%3===0)say('girl',['Ура!','Отлично!','Молодец, лошадка!'][Math.floor(Math.random()*3)],1200)}
+   const rp=$('#rp');if(rp)rp.style.width=R.passed/RN*100+'%';const rs=$('#rscore');if(rs)rs.textContent=`Перепрыгнули: ${R.clean} из ${R.passed}`}}
+ R.obs=R.obs.filter(o=>{if(o.x<-90){o.el.remove();return false}return true});
+ if(R.passed>=RN){R.endT-=dt;if(R.endT<=0){finishRace();return}}
+ rRaf=requestAnimationFrame(raceStep)}
+function finishRace(){if(mode!=='race'||!race)return;cancelAnimationFrame(rRaf);const R=race;race=null;
+ flash();for(const el of [hW,gW,dW]){el.style.transition='';el.classList.remove('walk','gallop')}
+ bgG.innerHTML=ROOMS.stable();rack();frontG.innerHTML=FENCE;mode='ride';
+ put('horse',580,446,-1,true);seat(true);put('dog',60,470,1,true);
+ if(R.passed>0){const all=R.clean===RN;reward(all?3:1,P.girl.x,P.girl.y-250);add('horse','joy',15);add('girl','joy',15);add('horse','food',-8);add('horse','drink',-8);
+  say('girl',all?'Все препятствия! Мы чемпионы!':`Перепрыгнули ${R.clean} из ${R.passed}!`,3200);if(R.clean*2>=R.passed){sfx.clap();hearts(P.girl.x,P.girl.y-260,5)}
+  setTimeout(()=>{sfx.neigh();say('horse','И-го-го! Как весело!')},900)}
+ else say('girl','Побегаем в другой раз!');
+ panel();save()}
+sc.addEventListener('pointerdown',e=>{if(mode==='race'){e.preventDefault();raceJump()}});
+document.addEventListener('keydown',e=>{if(mode==='race'&&(e.code==='Space'||e.code==='ArrowUp')){e.preventDefault();raceJump()}});
 
 /* ---------- walk ---------- */
 let wRaf=0,wLast=0,wTime=0,wOff=0,spawnT=0,items=[],nid=0;
@@ -784,8 +836,9 @@ function panel(){const r=S.room;let h='';
   const tip=dance.ph==='show'?'Смотри, что показывает учительница!':dance.ph==='input'?'Нажимай движения в том же порядке!':'Ура! Танец выучен!';
   h=`<p>${tip}</p><div class="seq">${cells}</div>${dance.ph==='done'?`<div class="btns">${B('dnext','star','Новый танец','go')}${B('dstop','home','Закончить')}</div>`:`<div class="btns">${MK.map(k=>B('d-'+k,k,MOVES[k].n)).join('')}</div><div class="btns">${B('dstop','home','Закончить урок')}</div>`}`}
  else if(mode==='walk')h=`<p>Нажимай на косточки, цветы, бабочек и звёзды!</p><div class="prog"><i id="wp"></i></div><div class="btns">${B('home','home','Домой')}</div>`;
- else if(mode==='ride')h=`<p>${esc(S.names.girl)} катается на лошадке!</p><div class="btns">${B('rwalk','horseshoe','Шагом')}${B('rgallop','gallop','Галоп')}${B('rjump','jump','Прыжок')}</div><div class="btns">${B('rdown','down','Слезть')}</div>`;
- else if(r==='stable')h=`<div><h3>Кормим лошадку</h3><div class="btns">${B('hay','hay','Сено')}${B('hwater','water','Водичка')}${B('hpet','heart','Погладить')}</div></div><div><h3>Катаемся</h3><div class="btns">${B('saddle','saddle',S.saddle?'Снять седло':'Надеть седло')}${S.saddle?B('ride','horseshoe','Покататься','go'):''}</div></div>${S.saddle?'':'<p>Чтобы покататься, надень на лошадку седло.</p>'}`;
+ else if(mode==='race'){const R=race;h=`<p>Нажимай «Прыжок», пробел или на картинку, чтобы перепрыгнуть!</p><div class="prog"><i id="rp" style="width:${R?R.passed/RN*100:0}%"></i></div><p id="rscore">Перепрыгнули: ${R?R.clean:0} из ${R?R.passed:0}</p><div class="btns">${B('rjmp','jump','Прыжок!','go big')}</div><div class="btns">${B('rstop','home','Закончить')}</div>`}
+ else if(mode==='ride')h=`<p>${esc(S.names.girl)} катается на лошадке!</p><div class="btns">${B('rwalk','horseshoe','Шагом')}${B('rgallop','gallop','Галоп')}${B('rjump','jump','Прыжок')}</div><div class="btns">${B('race','gallop','Бег с препятствиями','go')}</div><div class="btns">${B('rdown','down','Слезть')}</div>`;
+ else if(r==='stable')h=`<div><h3>Кормим лошадку</h3><div class="btns">${B('hay','hay','Сено')}${B('hwater','water','Водичка')}${B('hpet','heart','Погладить')}</div></div><div><h3>Катаемся</h3><div class="btns">${B('saddle','saddle',S.saddle?'Снять седло':'Надеть седло')}${S.saddle?B('ride','horseshoe','Покататься','go')+B('race','gallop','Бег с препятствиями','go'):''}</div></div>${S.saddle?'':'<p>Чтобы покататься, надень на лошадку седло.</p>'}`;
  else if(r==='kitchen')h=`<div><h3>Кормим девочку</h3><div class="btns">${B('porridge','porridge','Каша')}${B('apple','apple','Яблоко')}${B('pancakes','pancakes','Блинчики')}${B('soup','soup','Суп')}</div></div><div><h3>Кормим собаку</h3><div class="btns">${B('kibble','kibble','Корм')}${B('bone','bone','Косточка')}${B('water','water','Водичка')}</div></div>`;
  else if(r==='room')h=`<div><h3>Играем и отдыхаем</h3><div class="btns">${B('ball','ball','Кинуть мячик')}${B('book','book','Почитать')}${B('pet','heart','Погладить')}${B('sleep','moon','Спать')}</div></div>`;
  else if(r==='wardrobe')h=`<div><h3>Что надеть?</h3><div class="btns">${OUT.map(o=>`<button type="button" data-a="w-${o}" aria-pressed="${S.outfit===o}">${icon('o-'+o)}<span>${ONAME[o]}</span></button>`).join('')}</div></div><p>Для прогулки нужна уличная одежда, для балета нужен балетный костюм.</p>`;
@@ -796,9 +849,11 @@ function panel(){const r=S.room;let h='';
  const a=$('#acts');a.innerHTML=h;a.classList.toggle('busy',busy&&!(mode==='dance'&&dance.ph==='input'));
  for(const b of document.querySelectorAll('.tabs button'))b.disabled=busy||!!mode}
 const ACT={porridge:()=>eat('porridge',30,6,'Вкусная каша!'),apple:()=>eat('apple',15,4,'Хрум-хрум!'),pancakes:()=>eat('pancakes',25,12,'Ура, блинчики!'),soup:()=>eat('soup',35,3,'Горячий суп!'),
- kibble:feedDog,bone:giveBone,water:giveWater,ball:throwBall,book:readBook,pet:petDog,sleep:goSleep,wake:wakeUp,wash:startBath,rinse:rinse,brush:brushDog,face:washFace,leash:putLeash,slide:slideDown,dance:startDance,dnext:startDance,dstop:stopDance,pit:ballPit,dball:dogBall,rest:dogRest,walk:startWalk,home:endWalk,hay:feedHay,hwater:waterHorse,hpet:petHorse,saddle:toggleSaddle,ride:startRide,rwalk:rideWalk,rgallop:rideGallop,rjump:rideJump,rdown:dismount};
+ kibble:feedDog,bone:giveBone,water:giveWater,ball:throwBall,book:readBook,pet:petDog,sleep:goSleep,wake:wakeUp,wash:startBath,rinse:rinse,brush:brushDog,face:washFace,leash:putLeash,slide:slideDown,dance:startDance,dnext:startDance,dstop:stopDance,pit:ballPit,dball:dogBall,rest:dogRest,walk:startWalk,home:endWalk,hay:feedHay,hwater:waterHorse,hpet:petHorse,saddle:toggleSaddle,ride:startRide,rwalk:rideWalk,rgallop:rideGallop,rjump:rideJump,rdown:dismount,race:goRace};
 async function run(fn){if(!fn||busy)return;busy=true;panel();try{await fn()}catch(err){console.error(err)}busy=false;mood();panel();save()}
 $('#acts').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;audio();const a=b.dataset.a;
+ if(a==='rjmp')return raceJump();
+ if(a==='rstop')return finishRace();
  if(a.startsWith('w-'))return run(()=>wear(a.slice(2)));
  if(a.startsWith('m-'))return run(()=>freeMove(a.slice(2)));
  if(a.startsWith('d-')){if(busy&&!(dance.ph==='input'))return;if(dance.ph!=='input')return;dance.ph='wait';busy=true;panel();(async()=>{try{dance.ph='input';await danceIn(a.slice(2))}catch(err){console.error(err)}busy=false;panel();save()})();return}
@@ -807,7 +862,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
  if(NEED[r]&&S.outfit!==NEED[r][0]){say('girl',NEED[r][1],3000);sfx.tune([392,330],.2);const w=document.querySelector('.tabs [data-r=wardrobe]');w.classList.remove('need');void w.offsetWidth;w.classList.add('need');return}
  setRoom(r)});
 dW.addEventListener('click',()=>{if(busy||(mode&&mode!=='walk'))return;audio();run(petDog)});
-gW.addEventListener('click',()=>{if(busy||mode==='sleep')return;audio();girlTalk()});
+gW.addEventListener('click',()=>{if(busy||mode==='sleep'||mode==='race')return;audio();girlTalk()});
 sc.addEventListener('pointermove',onRub);sc.addEventListener('pointerdown',onRub);
 function girlTalk(){const g=S.girl,d=S.dog,hr=S.horse;let t='Как хорошо дома!';if(S.room==='stable'&&!mode){if(hr.food<40){say('girl','Лошадка хочет сена!');return}if(hr.drink<40){say('girl','Лошадка хочет пить!');return}if(!S.saddle){say('girl','Давай наденем седло и покатаемся!');return}}if(g.food<40)t='Я хочу кушать!';else if(g.sleep<40)t='Я хочу спать...';else if(g.joy<40)t='Давай поиграем!';else if(d.food<40)t='Надо покормить собаку!';else if(d.clean<40)t='Собаку пора помыть!';else if(d.joy<40)t='Собака хочет гулять!';say('girl',t)}
 
